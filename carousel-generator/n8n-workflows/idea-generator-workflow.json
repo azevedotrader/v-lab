@@ -1,0 +1,127 @@
+{
+  "name": "Idea Generator — Brainstorm semanal de carrosséis",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 9 * * 1" }
+          ]
+        }
+      },
+      "name": "Trigger semanal (segunda 09:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 220],
+      "notes": "Roda toda segunda às 9h. Ou troca por Manual Trigger pra brainstormar sob demanda."
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/brand-config.json"
+      },
+      "name": "Carregar brand-config",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [460, 220]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/data/historico-recente.json",
+        "options": { "ignoreError": true }
+      },
+      "name": "Carregar histórico recente",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [460, 360],
+      "notes": "Arquivo JSON com últimos posts do criador. Atualizado por outro workflow ou manualmente."
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/data/trends-cache.json",
+        "options": { "ignoreError": true }
+      },
+      "name": "Carregar trends cache",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [460, 500],
+      "notes": "Cache do Trend Scanner — temas em alta dos competidores"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// Montar payload pra IA\n// ============================================\nconst brandConfig = JSON.parse($input.first().json.data || '{}');\nconst historico = $('Carregar histórico recente').first()?.json?.data\n  ? JSON.parse($('Carregar histórico recente').first().json.data) : [];\nconst trends = $('Carregar trends cache').first()?.json?.data\n  ? JSON.parse($('Carregar trends cache').first().json.data) : [];\n\nconst payload = {\n  brand: {\n    handle: brandConfig.identidade.handle,\n    nicho_principal: brandConfig.nicho.principal,\n    subnichos: brandConfig.nicho.subnichos,\n    persona_alvo: brandConfig.nicho.persona_alvo,\n    tom_voz: brandConfig.nicho.tom_voz\n  },\n  historico_recente: historico.slice(0, 20),\n  referencias_em_alta: trends.slice(0, 10),\n  objetivo_geral: 'construir autoridade + capturar leads',\n  n_ideias: 10\n};\n\nreturn { json: { payload, brandConfig } };"
+      },
+      "name": "Montar payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 360]
+    },
+    {
+      "parameters": {
+        "modelId": { "__rl": true, "value": "gpt-4o-mini", "mode": "list" },
+        "messages": {
+          "values": [
+            { "role": "system", "content": "=COLE_AQUI_O_CONTEUDO_DE_idea-generator-prompt.md" },
+            { "role": "user", "content": "={{ JSON.stringify($json.payload) }}" }
+          ]
+        },
+        "jsonOutput": true,
+        "options": { "temperature": 0.95, "maxTokens": 4000 }
+      },
+      "name": "IA — gerar 10 ideias",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [940, 360],
+      "credentials": {
+        "openAiApi": { "id": "REPLACE_ME", "name": "OpenAI API" }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Salvar as ideias geradas com timestamp\nconst response = $input.first().json;\nconst content = response.message?.content || response.choices?.[0]?.message?.content || response;\nconst ideias = typeof content === 'string' ? JSON.parse(content) : content;\n\nconst data = new Date().toISOString().split('T')[0];\nconst filename = `/data/carousel-generator/data/ideias-${data}.json`;\n\nreturn { json: { ideias, filename } };"
+      },
+      "name": "Preparar arquivo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 360]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $json.filename }}",
+        "dataPropertyName": "ideias_string",
+        "options": {}
+      },
+      "name": "Salvar JSON de ideias",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1420, 360]
+    },
+    {
+      "parameters": {
+        "fromEmail": "noreply@seudominio.com",
+        "toEmail": "={{ $('Carregar brand-config').first().json.identidade.email_notificacao || 'azevedotrader84@gmail.com' }}",
+        "subject": "🔥 10 ideias de carrossel pra essa semana",
+        "html": "=<h2>Brainstorm semanal — {{ $now.format('dd/MM/yyyy') }}</h2><p>Aqui estão 10 ideias geradas pelo IA com base no seu nicho e tendências em alta:</p><pre>{{ JSON.stringify($('Preparar arquivo').first().json.ideias, null, 2) }}</pre>"
+      },
+      "name": "Enviar email com as ideias",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2,
+      "position": [1660, 360],
+      "credentials": {
+        "smtp": { "id": "REPLACE_ME", "name": "SMTP" }
+      },
+      "notes": "Opcional — envia o brainstorm pra você toda segunda. Pode trocar por WhatsApp via Meta API."
+    }
+  ],
+  "connections": {
+    "Trigger semanal (segunda 09:00)": { "main": [[{ "node": "Carregar brand-config", "type": "main", "index": 0 }]] },
+    "Carregar brand-config":            { "main": [[{ "node": "Carregar histórico recente", "type": "main", "index": 0 }]] },
+    "Carregar histórico recente":       { "main": [[{ "node": "Carregar trends cache", "type": "main", "index": 0 }]] },
+    "Carregar trends cache":            { "main": [[{ "node": "Montar payload", "type": "main", "index": 0 }]] },
+    "Montar payload":                   { "main": [[{ "node": "IA — gerar 10 ideias", "type": "main", "index": 0 }]] },
+    "IA — gerar 10 ideias":             { "main": [[{ "node": "Preparar arquivo", "type": "main", "index": 0 }]] },
+    "Preparar arquivo":                 { "main": [[{ "node": "Salvar JSON de ideias", "type": "main", "index": 0 }]] },
+    "Salvar JSON de ideias":            { "main": [[{ "node": "Enviar email com as ideias", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

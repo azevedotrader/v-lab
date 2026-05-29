@@ -1,0 +1,101 @@
+<!--
+  ============================================
+  BRAND SNIPPET — reutilizável em TODOS os templates
+  ============================================
+  Renderiza a marca do criador (foto + handle + logo) de forma consistente.
+  4 variantes pra diferentes posições/contextos.
+
+  Uso:
+    1. Copie a variante que quiser dentro do .slide
+    2. As variáveis {{brand_*}} vêm do brand-config.json via N8N
+============================================ -->
+
+
+<!-- ============================================
+     VARIANTE 1 — TOPO (estilo Renato/Daniel.traders)
+     foto + @ no canto superior esquerdo
+     ============================================ -->
+<div class="brand-bar brand-bar--top">
+  <img class="brand-photo" src="{{brand_foto_perfil_url}}" alt="">
+  <div class="brand-text">
+    <span class="brand-handle">@{{brand_handle}}</span>
+    {{#brand_subtitulo_autor}}<span class="brand-subtitle">{{brand_subtitulo_autor}}</span>{{/brand_subtitulo_autor}}
+  </div>
+  {{#brand_logo_url}}
+  <img class="brand-logo" src="{{brand_logo_url}}" alt="logo">
+  {{/brand_logo_url}}
+</div>
+
+
+<!-- ============================================
+     VARIANTE 2 — CARTÃO TWITTER QUOTE
+     foto + nome + @ + selo verificado (estilo Daniel Carraretto)
+     ============================================ -->
+<div class="brand-twitter">
+  <img class="brand-twitter-photo" src="{{brand_foto_perfil_url}}" alt="">
+  <div>
+    <div class="brand-twitter-name">
+      {{brand_nome_exibicao}}
+      <svg class="brand-verified" viewBox="0 0 24 24" fill="#1D9BF0"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
+    </div>
+    <div class="brand-twitter-handle">@{{brand_handle}}</div>
+  </div>
+</div>
+
+
+<!-- ============================================
+     VARIANTE 3 — RODAPÉ DISCRETO
+     só @ pequeno + logo no canto (estilo Guilherme Cardoso)
+     ============================================ -->
+<div class="brand-footer">
+  <span class="brand-footer-handle">@{{brand_handle}}</span>
+  {{#brand_logo_url}}
+  <img class="brand-footer-logo" src="{{brand_logo_url}}" alt="">
+  {{/brand_logo_url}}
+</div>
+
+
+<!-- ============================================
+     VARIANTE 4 — MARCA D'ÁGUA CENTRAL
+     logo grande translúcido no fundo (estilo Beto Dias / editorial)
+     ============================================ -->
+<div class="brand-watermark">
+  {{#brand_logo_url}}<img src="{{brand_logo_url}}" alt="">{{/brand_logo_url}}
+  <span>@{{brand_handle}}</span>
+</div>
+
+
+<!-- ============================================
+     CSS DO BRAND SNIPPET — copie pro topo do template
+     ============================================ -->
+<style>
+  /* Variante 1 — Topo */
+  .brand-bar { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+  .brand-bar--top { position: relative; }
+  .brand-photo { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,0.1); }
+  .brand-text { display: flex; flex-direction: column; gap: 2px; }
+  .brand-handle { font-size: 22px; font-weight: 600; line-height: 1.1; }
+  .brand-subtitle { font-size: 14px; opacity: 0.65; line-height: 1.1; }
+  .brand-logo { margin-left: auto; height: 40px; opacity: 0.85; }
+
+  /* Variante 2 — Twitter */
+  .brand-twitter { display: flex; align-items: center; gap: 18px; margin-bottom: 40px; }
+  .brand-twitter-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: #ddd; }
+  .brand-twitter-name { font-size: 32px; font-weight: 700; line-height: 1.2; display: flex; align-items: center; gap: 4px; }
+  .brand-verified { width: 28px; height: 28px; }
+  .brand-twitter-handle { font-size: 26px; color: var(--muted); font-weight: 500; line-height: 1.2; margin-top: 2px; }
+
+  /* Variante 3 — Rodapé */
+  .brand-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 24px; opacity: 0.6; }
+  .brand-footer-handle { font-size: 16px; font-weight: 500; }
+  .brand-footer-logo { height: 24px; opacity: 0.7; }
+
+  /* Variante 4 — Marca d'água */
+  .brand-watermark {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; pointer-events: none;
+    opacity: 0.04; font-size: 200px; font-weight: 900;
+  }
+  .brand-watermark img { max-width: 60%; }
+  .brand-watermark span { font-size: 80px; }
+</style>

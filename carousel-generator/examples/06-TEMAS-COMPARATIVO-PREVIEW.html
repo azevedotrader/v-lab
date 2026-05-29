@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>8 Temas Personalizáveis</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800;900&family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f0f0f; padding: 40px; font-family: 'Inter', sans-serif; color: white; }
+  h1.page-title { text-align: center; margin-bottom: 8px; font-weight: 700; font-size: 28px; }
+  p.page-sub { color: #999; text-align: center; margin-bottom: 40px; font-size: 14px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+  .preview-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; max-width: 1200px; margin: 0 auto; }
+  .slide-wrap { background: white; padding: 14px; border-radius: 10px; }
+  .slide-wrap .header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .slide-wrap .label { color: #0a0a0a; font-size: 13px; font-weight: 700; }
+  .slide-wrap .badge { font-size: 10px; padding: 3px 8px; border-radius: 4px; color: #555; background: #f0f0f0; font-weight: 600; }
+
+  /* Slide base — todos os temas usam essas dimensões */
+  .slide {
+    width: 540px;
+    height: 432px;
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .brand-min { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+  .brand-min .photo {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23a8c0d6"/><stop offset="100%" stop-color="%232a3a4d"/></linearGradient></defs><rect width="100" height="100" fill="url(%23g)"/><circle cx="50" cy="38" r="14" fill="%23d4b896"/><path d="M 20 90 Q 50 60 80 90" fill="%231a1a1a"/></svg>') center/cover;
+    flex-shrink: 0;
+  }
+  .brand-min .name { font-size: 11px; font-weight: 700; line-height: 1.1; }
+  .brand-min .handle { font-size: 9px; opacity: 0.7; display: flex; align-items: center; gap: 3px; line-height: 1.1; }
+  .verified {
+    display: inline-block; width: 10px; height: 10px; background: #1D9BF0;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+  }
+
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .title { font-size: 38px; font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; }
+  .hl {
+    padding: 0 12px 6px 12px; border-radius: 8px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    display: inline;
+  }
+  .subtitle { font-size: 13px; opacity: 0.6; margin-top: 14px; line-height: 1.4; }
+  .footer { margin-top: auto; padding-top: 12px; font-size: 9px; opacity: 0.5; display: flex; justify-content: space-between; }
+
+  /* ============================================
+     8 TEMAS — variáveis aplicadas a cada slide
+     ============================================ */
+
+  .theme-amarelo-classico {
+    background: #FFFFFF; color: #0A0A0A;
+    font-family: 'Inter', sans-serif;
+  }
+  .theme-amarelo-classico .hl { background: #FFE94A; color: #0A0A0A; }
+
+  .theme-neon-lime {
+    background: #FFFFFF; color: #0A0A0A;
+    font-family: 'Sora', sans-serif;
+  }
+  .theme-neon-lime .hl { background: #CCFF00; color: #0A0A0A; }
+
+  .theme-trader-money-green {
+    background: #FFFFFF; color: #0A0A0A;
+    font-family: 'Manrope', sans-serif;
+  }
+  .theme-trader-money-green .hl { background: #00E676; color: #0A0A0A; }
+
+  .theme-rosa-atencao {
+    background: #FFFFFF; color: #0A0A0A;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .theme-rosa-atencao .hl { background: #FF3D9A; color: #FFFFFF; }
+
+  .theme-laranja-editorial {
+    background: #FAF7F2; color: #0A0A0A;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .theme-laranja-editorial .hl { background: #FF6B35; color: #FFFFFF; }
+
+  .theme-ciano-eletrico {
+    background: #FFFFFF; color: #0A0A0A;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .theme-ciano-eletrico .hl { background: #00D4FF; color: #0A0A0A; }
+
+  .theme-vermelho-urgencia {
+    background: #FFFFFF; color: #0A0A0A;
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+  .theme-vermelho-urgencia .hl { background: #FF2E2E; color: #FFFFFF; }
+
+  .theme-noir-premium {
+    background: #0A0A0A; color: #FFFFFF;
+    font-family: 'DM Serif Display', serif;
+  }
+  .theme-noir-premium .hl { background: #FFFFFF; color: #0A0A0A; }
+
+  /* ============== INFO BOX ============== */
+  .info-box {
+    background: #1a1a1a; padding: 24px; max-width: 800px;
+    margin: 48px auto 0; border-radius: 12px; font-size: 14px;
+    border: 1px solid #2a2a2a;
+  }
+  .info-box h3 { color: #FFE94A; margin-bottom: 12px; font-size: 15px; }
+  .info-box code { background: #2a2a2a; padding: 2px 6px; border-radius: 3px; font-size: 12px; color: #FFE94A; }
+  .info-box pre {
+    background: #0a0a0a; padding: 16px; border-radius: 6px; margin-top: 12px;
+    font-family: 'Courier New', monospace; font-size: 12px; color: #ccc;
+    overflow-x: auto; line-height: 1.5;
+  }
+
+</style>
+</head>
+<body>
+
+<h1 class="page-title">8 Temas — pílula + fonte personalizáveis</h1>
+<p class="page-sub">
+  Mesmo conteúdo, mesmo branding (@azvdou ✓), 8 vibes diferentes.<br>
+  Você escolhe o ativo no <code style="color: #FFE94A;">brand-config.json</code>, ou cria o seu próprio.
+</p>
+
+<div class="preview-grid">
+
+  <!-- 1. AMARELO CLÁSSICO -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">1. Amarelo Clássico (PADRÃO)</span>
+      <span class="badge">Inter Black + #FFE94A</span>
+    </div>
+    <div class="slide theme-amarelo-classico">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(estilo @renatoduran07 puro)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: educativo / direto</span></div>
+    </div>
+  </div>
+
+  <!-- 2. NEON LIME -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">2. Neon Lime</span>
+      <span class="badge">Sora + #CCFF00</span>
+    </div>
+    <div class="slide theme-neon-lime">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(pegada techie/crypto)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: tech / moderno</span></div>
+    </div>
+  </div>
+
+  <!-- 3. TRADER MONEY GREEN -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">3. Trader Money Green</span>
+      <span class="badge">Manrope + #00E676</span>
+    </div>
+    <div class="slide theme-trader-money-green">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(combina com candlestick verde do trader_dark)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: financeiro / lucro</span></div>
+    </div>
+  </div>
+
+  <!-- 4. ROSA ATENÇÃO -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">4. Rosa Atenção</span>
+      <span class="badge">Plus Jakarta + #FF3D9A</span>
+    </div>
+    <div class="slide theme-rosa-atencao">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(pega muito atenção no feed)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: lifestyle / feminino</span></div>
+    </div>
+  </div>
+
+  <!-- 5. LARANJA EDITORIAL -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">5. Laranja Editorial</span>
+      <span class="badge">DM Sans + #FF6B35 (bg cream)</span>
+    </div>
+    <div class="slide theme-laranja-editorial">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(estilo Jennifer Setti adaptado)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: editorial / premium</span></div>
+    </div>
+  </div>
+
+  <!-- 6. CIANO ELÉTRICO -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">6. Ciano Elétrico</span>
+      <span class="badge">Space Grotesk + #00D4FF</span>
+    </div>
+    <div class="slide theme-ciano-eletrico">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(SaaS / B2B / futurista)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: SaaS / B2B</span></div>
+    </div>
+  </div>
+
+  <!-- 7. VERMELHO URGÊNCIA -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">7. Vermelho Urgência</span>
+      <span class="badge">Bricolage + #FF2E2E</span>
+    </div>
+    <div class="slide theme-vermelho-urgencia">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(pra hooks provocativos / alerta)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: urgência / alerta</span></div>
+    </div>
+  </div>
+
+  <!-- 8. NOIR PREMIUM -->
+  <div class="slide-wrap">
+    <div class="header-row">
+      <span class="label">8. Noir Premium</span>
+      <span class="badge">DM Serif + #FFFFFF (bg preto)</span>
+    </div>
+    <div class="slide theme-noir-premium">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name" style="color: white;">Lucas Azevedo</div>
+          <div class="handle" style="color: rgba(255,255,255,0.7);">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que ninguém te conta</h1>
+        <p class="subtitle">(luxo / autoridade / destaca de todo feed)</p>
+      </div>
+      <div class="footer"><span>@azvdou</span><span>vibe: luxo / noir</span></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="info-box">
+  <h3>Como trocar o tema (passo a passo):</h3>
+
+  <p style="margin-top: 12px; line-height: 1.6;">No <code>brand-config.json</code>, na seção <code>tema_minimalist</code>, mude o campo <code>ativo</code>:</p>
+
+  <pre>"tema_minimalist": {
+  "ativo": "trader_money_green"   ← muda essa linha
+}</pre>
+
+  <p style="margin-top: 16px; line-height: 1.6;">Próximo carrossel já gera com o tema novo. <strong style="color: #FFE94A;">Sem mexer em código.</strong></p>
+
+  <h3 style="margin-top: 24px;">Como criar SEU PRÓPRIO tema:</h3>
+
+  <p style="margin-top: 12px; line-height: 1.6;">Adiciona em <code>tema_minimalist.personalizados</code> com qualquer nome:</p>
+
+  <pre>"personalizados": {
+  "azvdou_signature": {
+    "hl_color":    "#00C853",          ← cor da pílula (sua cor da marca)
+    "hl_text":     "#FFFFFF",          ← cor do texto dentro da pílula
+    "bg":          "#FAFAFA",          ← cor de fundo do slide
+    "fg":          "#0A0A0A",          ← cor do texto principal
+    "fonte_primaria": "Manrope",       ← qualquer fonte do Google Fonts
+    "fonte_weights": "400;700;800;900"
+  }
+}
+
+E no campo "ativo" coloca:
+"ativo": "azvdou_signature"</pre>
+
+  <p style="margin-top: 16px; color: #ccc; line-height: 1.6;">
+    <strong style="color: #FFE94A;">Regra de combinação:</strong> se a cor da pílula for clara (amarelo, lima, ciano), texto dentro fica <strong>preto</strong>.<br>
+    Se for escura/saturada (vermelho, rosa, laranja), texto dentro fica <strong>branco</strong>.<br>
+    Tudo mais fica automático.
+  </p>
+</div>
+
+</body>
+</html>

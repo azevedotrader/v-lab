@@ -1,0 +1,123 @@
+{
+  "name": "Carousel MANUAL — você escreve o texto, ferramenta só renderiza",
+  "_doc": "Bypassa a IA completamente. Use quando você JÁ TEM o texto escrito (revisado por você) e só quer renderizar com seu branding e tema. Útil pra: (1) revisar e editar o que a IA gerou no carousel-generator-workflow, (2) criar carrosséis 100% manuais, (3) replicar manualmente um post que viralizou.",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "carousel-manual-render",
+        "responseMode": "lastNode"
+      },
+      "name": "Webhook (POST /carousel-manual-render)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 1. Validar input manual\n// ============================================\n// Estrutura esperada (JSON enviado no webhook):\n// {\n//   \"arquetipo\": \"minimalist\",\n//   \"slides\": [\n//     {\n//       \"tipo\": \"capa\",\n//       \"titulo_html\": \"3 sinais de <hl>manipulação</hl> que ninguém te conta\",\n//       \"subtitulo\": \"(e que estão acontecendo agora)\",\n//       \"title_size_class\": \"lg\"  // opcional, override do auto-size\n//     },\n//     ...\n//   ],\n//   \"tema_override\": null  // opcional: troca o tema só pra esse carrossel\n// }\n\nconst body = $input.first().json.body || $input.first().json;\n\nif (!body.arquetipo) throw new Error('Campo arquetipo é obrigatório');\nif (!Array.isArray(body.slides) || body.slides.length === 0) throw new Error('Campo slides deve ser array não vazio');\n\nconst arquetiposValidos = ['trader_dark', 'twitter_quote', 'minimalist', 'editorial'];\nif (!arquetiposValidos.includes(body.arquetipo)) throw new Error(`arquetipo inválido. Use: ${arquetiposValidos.join(', ')}`);\n\n// Helper: conta palavras visíveis (ignora tags HTML)\nfunction wordCount(html) {\n  const text = (html || '').replace(/<[^>]+>/g, '');\n  return text.trim().split(/\\s+/).filter(w => w.length > 0).length;\n}\nfunction autoSizeClass(words) {\n  if (words <= 3) return 'xl';\n  if (words <= 6) return 'lg';\n  if (words <= 10) return 'md';\n  if (words <= 15) return 'sm';\n  return 'xs';\n}\n\n// Para cada slide, calcula auto-size se não foi fornecido\nbody.slides = body.slides.map((slide, idx) => ({\n  ...slide,\n  numero: slide.numero || (idx + 1),\n  title_size_class: slide.title_size_class || autoSizeClass(wordCount(slide.titulo_html))\n}));\n\nreturn { json: body };"
+      },
+      "name": "Validar input manual",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/brand-config.json"
+      },
+      "name": "Carregar brand-config",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/themes-presets.json"
+      },
+      "name": "Carregar themes-presets",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [680, 460]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 2. Resolver tema final (preset + overrides + per-call override)\n// ============================================\nconst input = $('Validar input manual').first().json;\nconst brandConfig = JSON.parse($('Carregar brand-config').first().json.data);\nconst presets = JSON.parse($('Carregar themes-presets').first().json.data);\n\nconst temaName = input.tema_override || brandConfig.tema_minimalist.ativo;\nconst presetBase = presets.presets[temaName] || brandConfig.tema_minimalist.personalizados[temaName];\nif (!presetBase) throw new Error(`Tema '${temaName}' não encontrado em presets nem em personalizados`);\n\n// Aplica overrides_globais (campos não-null sobrescrevem)\nconst overrides = brandConfig.tema_minimalist.overrides_globais || {};\nconst tema = { ...presetBase };\nfor (const key of Object.keys(overrides)) {\n  if (overrides[key] !== null && !key.startsWith('_')) {\n    tema[key] = overrides[key];\n  }\n}\n\n// Mapeia arquétipo → arquivo HTML\nconst templateMap = {\n  trader_dark: 'trader-dark.html',\n  twitter_quote: 'twitter-quote.html',\n  minimalist: 'minimalist.html',\n  editorial: 'editorial.html'\n};\n\nreturn input.slides.map((slide, idx) => ({\n  json: {\n    slide_index: idx,\n    slide_total: input.slides.length,\n    slide_data: slide,\n    template_file: templateMap[input.arquetipo],\n    arquetipo: input.arquetipo,\n    tema,\n    brand: brandConfig.identidade\n  }\n}));"
+      },
+      "name": "Resolver tema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 380]
+    },
+    {
+      "parameters": {
+        "fileSelector": "=/data/carousel-generator/templates/{{ $json.template_file }}"
+      },
+      "name": "Ler template HTML",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1140, 380]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 3. Renderizar variáveis no HTML (Mustache simples)\n// ============================================\nconst html = $input.first().binary?.data\n  ? Buffer.from($input.first().binary.data.data, 'base64').toString('utf-8')\n  : $input.first().json.data;\n\nconst slide = $json.slide_data;\nconst tema = $json.tema;\nconst brand = $json.brand;\n\n// Tamanhos do título: se o slide especificou size, usa, senão usa o do tema\nconst tamanhos = tema.tamanhos_titulo || { xl: 160, lg: 130, md: 105, sm: 85, xs: 70 };\nconst sizePx = tamanhos[slide.title_size_class] || tamanhos.md;\n\n// Substitui variáveis\nlet rendered = html\n  .replace(/{{paleta_bg}}/g, tema.bg)\n  .replace(/{{paleta_fg}}/g, tema.fg)\n  .replace(/{{paleta_highlight_yellow}}/g, tema.hl_color)\n  .replace(/{{paleta_highlight_red}}/g, tema.hl_color)\n  .replace(/{{paleta_muted}}/g, tema.muted || '#999999')\n  .replace(/{{brand_fonte_primaria}}/g, tema.fonte_primaria.replace(/ /g, '+'))\n  .replace(/{{brand_handle}}/g, brand.handle)\n  .replace(/{{brand_nome_exibicao}}/g, brand.nome_exibicao)\n  .replace(/{{brand_foto_perfil_url}}/g, brand.foto_perfil_url)\n  .replace(/{{title_html}}/g, slide.titulo_html || '')\n  .replace(/{{title_size_class}}/g, slide.title_size_class)\n  .replace(/{{slide_index}}/g, $json.slide_index + 1)\n  .replace(/{{slide_total}}/g, $json.slide_total);\n\n// Sections condicionais\nrendered = rendered\n  .replace(/{{#brand_verificado}}([\\s\\S]*?){{\\/brand_verificado}}/g, brand.verificado ? '$1' : '')\n  .replace(/{{#subtitle_text}}([\\s\\S]*?){{\\/subtitle_text}}/g, slide.subtitulo ? '$1' : '')\n  .replace(/{{subtitle_text}}/g, slide.subtitulo || '')\n  .replace(/{{#show_progress}}([\\s\\S]*?){{\\/show_progress}}/g, '$1');\n\n// Override pixel size do título (injeta CSS inline)\nrendered = rendered.replace(\n  '</style>',\n  `\\n  .title.${slide.title_size_class} { font-size: ${sizePx}px !important; }\\n</style>`\n);\n\n// Limpa Mustache vazio\nrendered = rendered.replace(/{{[^}]+}}/g, '');\n\nreturn { json: { ...$json, html_rendered: rendered, computed_size_px: sizePx } };"
+      },
+      "name": "Renderizar com tema",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1360, 380]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3000/render",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": { "parameters": [{ "name": "Content-Type", "value": "application/json" }] },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "html",   "value": "={{ $json.html_rendered }}" },
+            { "name": "width",  "value": "=1080" },
+            { "name": "height", "value": "={{ $json.arquetipo === 'editorial' || $json.arquetipo === 'minimalist' ? 1350 : 1080 }}" }
+          ]
+        },
+        "options": { "response": { "response": { "responseFormat": "file" } } }
+      },
+      "name": "Render PNG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1580, 380]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/carousel-generator/output/manual-{{ $now.format('yyyy-MM-dd-HHmmss') }}-{{ String($json.slide_index + 1).padStart(2, '0') }}.png"
+      },
+      "name": "Salvar PNG",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1800, 380]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nreturn [{\n  json: {\n    sucesso: true,\n    modo: 'manual',\n    slides_renderizados: items.length,\n    arquivos: items.map(i => i.json.fileName),\n    tema_aplicado: items[0].json.tema?.fonte_primaria + ' + ' + items[0].json.tema?.hl_color,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2020, 380]
+    }
+  ],
+  "connections": {
+    "Webhook (POST /carousel-manual-render)": { "main": [[{ "node": "Validar input manual", "type": "main", "index": 0 }]] },
+    "Validar input manual":                   { "main": [[{ "node": "Carregar brand-config", "type": "main", "index": 0 }]] },
+    "Carregar brand-config":                  { "main": [[{ "node": "Carregar themes-presets", "type": "main", "index": 0 }]] },
+    "Carregar themes-presets":                { "main": [[{ "node": "Resolver tema", "type": "main", "index": 0 }]] },
+    "Resolver tema":                          { "main": [[{ "node": "Ler template HTML", "type": "main", "index": 0 }]] },
+    "Ler template HTML":                      { "main": [[{ "node": "Renderizar com tema", "type": "main", "index": 0 }]] },
+    "Renderizar com tema":                    { "main": [[{ "node": "Render PNG", "type": "main", "index": 0 }]] },
+    "Render PNG":                             { "main": [[{ "node": "Salvar PNG", "type": "main", "index": 0 }]] },
+    "Salvar PNG":                             { "main": [[{ "node": "Resposta", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Preview — Trader Dark (5 slides)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A; --fg: #FFFFFF; --pos: #00E676; --neg: #FF3D3D;
+    --note: #FFD600; --muted: #777777;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1a1a; padding: 40px; font-family: 'Inter', sans-serif; }
+  .preview-grid { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .slide-wrap { background: white; padding: 12px; border-radius: 8px; }
+  .slide-wrap .label { color: #333; font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0 4px; }
+  .slide {
+    width: 540px; height: 540px;   /* preview reduzido 50% — original = 1080px */
+    background: var(--bg); color: var(--fg);
+    padding: 44px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .header { display: flex; align-items: center; gap: 8px; opacity: 0.85; }
+  .header .photo { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #00E676, #1d9bf0); }
+  .header .handle { font-size: 11px; font-weight: 600; }
+  .title { font-size: 44px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; margin-top: 12px; }
+  .pos { color: var(--pos); }
+  .neg { color: var(--neg); }
+  .note { color: var(--note); }
+  .step-num { color: var(--pos); font-weight: 800; margin-right: 8px; }
+  .annotation { margin-top: 16px; color: var(--note); font-size: 15px; font-weight: 500; line-height: 1.4; max-width: 360px; }
+  .chart {
+    margin-top: 20px; border: 1px solid #1f1f1f; border-radius: 8px;
+    flex: 1; background: #050505; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: 11px;
+  }
+  .marker { position: absolute; font-weight: 700; padding: 3px 7px; border-radius: 3px; font-size: 11px; }
+  .marker.buy { background: var(--pos); color: #000; }
+  .marker.stop { background: var(--neg); color: #fff; }
+  .footer { display: flex; justify-content: space-between; align-items: flex-end; color: var(--muted); font-size: 9px; margin-top: 8px; }
+  .swipe { font-family: 'Caveat', cursive; font-size: 14px; color: var(--muted); }
+  .slide.cta { justify-content: center; align-items: center; text-align: center; }
+  .slide.cta .title { font-size: 48px; text-align: center; max-width: 440px; }
+
+  /* mini candlestick decorativo */
+  .candles { display: flex; align-items: end; gap: 4px; height: 70%; padding: 20px; }
+  .candle { width: 8px; background: var(--pos); position: relative; }
+  .candle.red { background: var(--neg); }
+  .candle.green { background: var(--pos); }
+  .line {
+    position: absolute; height: 2px; left: 0; right: 0;
+  }
+  .line.buy { background: var(--pos); }
+  .line.stop { background: var(--neg); }
+</style>
+</head>
+<body>
+
+<h1 style="color: white; text-align: center; margin-bottom: 32px; font-weight: 700;">
+  Preview Arquétipo D — Trader Dark<br>
+  <span style="font-size: 14px; opacity: 0.6; font-weight: 400;">
+    Replica do carrossel viral @guilhermecardosox: "Como usar Stop Loss para lucrar"
+  </span>
+</h1>
+
+<div class="preview-grid">
+
+  <!-- SLIDE 1 — CAPA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 1 — Capa</div>
+    <div class="slide">
+      <div class="header">
+        <div class="photo"></div>
+        <span class="handle">@azevedotrader</span>
+      </div>
+      <div>
+        <h1 class="title">Como usar o <span class="pos">STOP LOSS</span> para lucrar no mercado<span class="pos">.</span></h1>
+        <div class="chart" style="margin-top: 18px; height: 200px;">
+          <div class="candles">
+            <div class="candle green" style="height: 30%;"></div>
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 50%;"></div>
+            <div class="candle red" style="height: 60%;"></div>
+            <div class="candle green" style="height: 70%;"></div>
+            <div class="candle red" style="height: 35%;"></div>
+            <div class="candle green" style="height: 80%;"></div>
+            <div class="candle green" style="height: 90%;"></div>
+            <div class="candle red" style="height: 55%;"></div>
+            <div class="candle green" style="height: 75%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+          <span class="marker buy" style="bottom: 30%; left: 35%;">Compra</span>
+          <span class="marker stop" style="bottom: 15%; left: 35%;">Stop Loss</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — TÉCNICA 1 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 2 — Técnica 1</div>
+    <div class="slide">
+      <div class="header">
+        <div class="photo"></div>
+        <span class="handle">@azevedotrader</span>
+      </div>
+      <div>
+        <h1 class="title"><span class="step-num">1.</span>Aproveite uma alta ao mover o stop em fundos ascendentes<span class="pos">.</span></h1>
+        <p class="annotation">Conforme o preço formar fundos mais altos, você posiciona o stop abaixo desses fundos surfando movimentos maiores</p>
+        <div class="chart" style="margin-top: 16px; height: 160px;">
+          <div class="candles">
+            <div class="candle red" style="height: 30%;"></div>
+            <div class="candle green" style="height: 35%;"></div>
+            <div class="candle green" style="height: 45%;"></div>
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 55%;"></div>
+            <div class="candle green" style="height: 65%;"></div>
+            <div class="candle red" style="height: 60%;"></div>
+            <div class="candle green" style="height: 75%;"></div>
+            <div class="candle green" style="height: 85%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+          <span class="marker buy" style="bottom: 22%; left: 12%;">Compra</span>
+          <span class="marker stop" style="bottom: 10%; left: 12%; font-size: 9px;">Stop 01</span>
+          <span class="marker stop" style="bottom: 35%; left: 42%; font-size: 9px;">Stop 02</span>
+          <span class="marker stop" style="bottom: 55%; left: 72%; font-size: 9px;">Stop 03</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — TÉCNICA 2 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 3 — Técnica 2</div>
+    <div class="slide">
+      <div class="header">
+        <div class="photo"></div>
+        <span class="handle">@azevedotrader</span>
+      </div>
+      <div>
+        <h1 class="title"><span class="step-num">2.</span>Use níveis de <span class="note">Fibonacci</span> para mover o stop<span class="pos">.</span></h1>
+        <p class="annotation">Toda vez que o preço atingir um novo nível de Fibonacci, você move o stop para o nível anterior</p>
+        <div class="chart" style="margin-top: 16px; height: 160px;">
+          <div style="position: absolute; top: 10%; left: 0; right: 0; border-top: 1px dashed #444; color: #666; font-size: 8px; text-align: right; padding-right: 4px;">100%</div>
+          <div style="position: absolute; top: 30%; left: 0; right: 0; border-top: 1px dashed #444; color: #666; font-size: 8px; text-align: right; padding-right: 4px;">78%</div>
+          <div style="position: absolute; top: 50%; left: 0; right: 0; border-top: 1px dashed #444; color: #666; font-size: 8px; text-align: right; padding-right: 4px;">50%</div>
+          <div style="position: absolute; top: 70%; left: 0; right: 0; border-top: 1px dashed #444; color: #666; font-size: 8px; text-align: right; padding-right: 4px;">23%</div>
+          <div style="position: absolute; top: 90%; left: 0; right: 0; border-top: 1px dashed #444; color: #666; font-size: 8px; text-align: right; padding-right: 4px;">0%</div>
+          <div class="candles" style="position: relative; z-index: 1;">
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 55%;"></div>
+            <div class="candle green" style="height: 70%;"></div>
+            <div class="candle red" style="height: 60%;"></div>
+            <div class="candle green" style="height: 80%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — TÉCNICA 3 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 4 — Técnica 3</div>
+    <div class="slide">
+      <div class="header">
+        <div class="photo"></div>
+        <span class="handle">@azevedotrader</span>
+      </div>
+      <div>
+        <h1 class="title"><span class="step-num">3.</span>Utilize a <span class="note">média de 7</span> exponencial para fazer trailing stop<span class="pos">.</span></h1>
+        <p class="annotation">Sempre que o candle fechar contra a média de 7, você posiciona o stop abaixo desse candle</p>
+        <div class="chart" style="margin-top: 16px; height: 160px;">
+          <div class="candles">
+            <div class="candle green" style="height: 30%;"></div>
+            <div class="candle green" style="height: 45%;"></div>
+            <div class="candle red" style="height: 50%;"></div>
+            <div class="candle green" style="height: 60%;"></div>
+            <div class="candle green" style="height: 70%;"></div>
+            <div class="candle red" style="height: 65%;"></div>
+            <div class="candle green" style="height: 80%;"></div>
+            <div class="candle red" style="height: 75%;"></div>
+            <div class="candle green" style="height: 85%;"></div>
+            <div class="candle red" style="height: 70%;"></div>
+          </div>
+          <svg style="position: absolute; inset: 0; width: 100%; height: 100%;" preserveAspectRatio="none" viewBox="0 0 100 100">
+            <polyline points="5,75 15,68 25,60 35,52 45,45 55,42 65,40 75,35 85,30 95,28" fill="none" stroke="white" stroke-width="0.5" opacity="0.6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — CTA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 5 — CTA (save tático)</div>
+    <div class="slide cta">
+      <h1 class="title">Já <span class="pos">salva</span> e <span class="pos">compartilha</span> esse post com outros traders<span class="pos">!</span></h1>
+    </div>
+  </div>
+
+</div>
+
+<p style="color: #666; text-align: center; margin-top: 40px; font-size: 13px;">
+  ↑ preview reduzido a 540×540px. Em produção o Puppeteer renderiza em 1080×1080px com fontes de alta qualidade.
+</p>
+
+</body>
+</html>

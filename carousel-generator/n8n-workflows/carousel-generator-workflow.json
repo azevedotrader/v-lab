@@ -1,0 +1,202 @@
+{
+  "name": "Carousel Generator — Viral Engineering",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "carousel-generate",
+        "options": {
+          "rawBody": false
+        },
+        "responseMode": "lastNode"
+      },
+      "name": "Webhook (POST /carousel-generate)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "carousel-generator-webhook"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 1. Validação e normalização do briefing\n// ============================================\nconst body = $input.first().json.body || $input.first().json;\n\nconst required = ['tema', 'nicho', 'objetivo', 'arquetipo'];\nfor (const field of required) {\n  if (!body[field]) {\n    throw new Error(`Campo obrigatório faltando: ${field}`);\n  }\n}\n\nconst arquetiposValidos = ['trader_dark', 'twitter_quote', 'minimalist', 'editorial'];\nif (!arquetiposValidos.includes(body.arquetipo)) {\n  throw new Error(`arquetipo inválido. Use: ${arquetiposValidos.join(', ')}`);\n}\n\n// Defaults\nconst briefing = {\n  tema: body.tema,\n  nicho: body.nicho,\n  objetivo: body.objetivo,\n  arquetipo: body.arquetipo,\n  persona_alvo: body.persona_alvo || 'audiência geral do nicho',\n  produto_oferta: body.produto_oferta || null,\n  n_slides_desejado: body.n_slides_desejado || 'auto',\n  autor: body.autor || {\n    handle: 'azevedo',\n    nome: 'Azevedo',\n    foto_url: ''\n  }\n};\n\nreturn { briefing };"
+      },
+      "name": "Validar briefing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/voice-memory.json",
+        "options": { "ignoreError": true }
+      },
+      "name": "Carregar voice-memory",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [560, 460],
+      "notes": "Injeta a memória persistente da voz do criador no payload da IA. Sem isso, a IA fica genérica."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Mescla briefing + voice-memory pro user message da IA\nconst briefing = $('Validar briefing').first().json.briefing;\nconst memoryRaw = $('Carregar voice-memory').first()?.json?.data;\nconst voice_memory = memoryRaw ? JSON.parse(memoryRaw) : null;\n\nreturn { json: { briefing, voice_memory } };"
+      },
+      "name": "Mesclar briefing + memory",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [760, 380]
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "=COLE_AQUI_O_CONTEUDO_DE_system-prompt.md"
+            },
+            {
+              "role": "user",
+              "content": "={{ JSON.stringify({ briefing: $json.briefing, voice_memory: $json.voice_memory }) }}"
+            }
+          ]
+        },
+        "jsonOutput": true,
+        "options": {
+          "temperature": 0.85,
+          "maxTokens": 3000
+        }
+      },
+      "name": "Gerar conteúdo (OpenAI)",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [680, 300],
+      "credentials": {
+        "openAiApi": {
+          "id": "REPLACE_WITH_YOUR_CREDENTIAL_ID",
+          "name": "OpenAI API"
+        }
+      },
+      "notes": "TROCAR no Settings:\n1. credenciais OpenAI\n2. cole conteúdo de prompts/system-prompt.md no campo system\n3. modelo: gpt-4o-mini (~R$0,05/carrossel) ou gpt-4o (~R$0,25/carrossel — qualidade superior)"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 2. Parse JSON da IA + selecionar template HTML\n// ============================================\nconst aiResponse = $input.first().json;\nconst content = aiResponse.message?.content || aiResponse.choices?.[0]?.message?.content || aiResponse;\n\nlet payload;\ntry {\n  payload = typeof content === 'string' ? JSON.parse(content) : content;\n} catch (e) {\n  throw new Error('IA devolveu JSON inválido: ' + e.message);\n}\n\n// Mapear arquétipo → arquivo HTML\nconst templateMap = {\n  trader_dark:    'trader-dark.html',\n  twitter_quote:  'twitter-quote.html',\n  minimalist:     'minimalist.html',\n  editorial:      'editorial.html'\n};\n\nconst arquetipo = payload.meta?.arquetipo || $('Validar briefing').first().json.briefing.arquetipo;\nconst templateFile = templateMap[arquetipo];\n\n// Para cada slide, prepara o HTML renderizável\nconst briefing = $('Validar briefing').first().json.briefing;\n\nreturn payload.slides.map((slide, idx) => ({\n  json: {\n    slide_index: idx,\n    slide_total: payload.slides.length,\n    slide_data: slide,\n    template_file: templateFile,\n    arquetipo,\n    autor: briefing.autor,\n    caption: payload.caption,\n    hashtags: payload.hashtags,\n    palavra_trigger_dm: payload.palavra_trigger_dm,\n    meta: payload.meta\n  }\n}));"
+      },
+      "name": "Parse + dispatch slides",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "=/data/carousel-templates/{{ $json.template_file }}",
+        "options": {}
+      },
+      "name": "Ler template HTML",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1120, 300],
+      "notes": "Coloque os 4 arquivos HTML em /data/carousel-templates/ no seu VPS antes de rodar"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 3. Substituir variáveis Mustache no HTML\n// ============================================\nconst html = $input.first().binary.data\n  ? Buffer.from($input.first().binary.data.data, 'base64').toString('utf-8')\n  : $input.first().json.data;\n\nconst slide = $json.slide_data;\nconst autor = $json.autor;\n\n// Substituições básicas (válidas pra todos os templates)\nlet rendered = html\n  .replace(/{{author_handle}}/g, autor.handle || '')\n  .replace(/{{author_name}}/g, autor.nome || '')\n  .replace(/{{author_photo_url}}/g, autor.foto_url || 'https://via.placeholder.com/72')\n  .replace(/{{author_signature}}/g, '@' + (autor.handle || ''))\n  .replace(/{{slide_title}}/g, slide.titulo_html || '');\n\n// Por arquétipo\nif ($json.arquetipo === 'trader_dark') {\n  rendered = rendered\n    .replace(/{{step_number}}/g, slide.numero || '')\n    .replace(/{{title_text}}/g, (slide.titulo_html || '').replace(/<[^>]+>/g, ''))\n    .replace(/{{annotation_text}}/g, slide.anotacao_amarela || '')\n    .replace(/{{chart_image_url}}/g, slide.elemento_visual?.image_url || '');\n}\nelse if ($json.arquetipo === 'twitter_quote') {\n  rendered = rendered\n    .replace(/{{tweet_html}}/g, slide.tweet_html || slide.titulo_html || '')\n    .replace(/{{quote_image_url}}/g, slide.quote_image_url || '');\n}\nelse if ($json.arquetipo === 'minimalist') {\n  rendered = rendered\n    .replace(/{{title_html}}/g, slide.titulo_html || '')\n    .replace(/{{subtitle_text}}/g, slide.subtitulo || '')\n    .replace(/{{red_box_text}}/g, slide.red_box_text || '')\n    .replace(/{{footer_text}}/g, '@' + (autor.handle || ''));\n}\nelse if ($json.arquetipo === 'editorial') {\n  rendered = rendered\n    .replace(/{{brand_name}}/g, autor.nome || '')\n    .replace(/{{pre_title}}/g, slide.pre_title || '')\n    .replace(/{{title_html}}/g, slide.titulo_html || '')\n    .replace(/{{description_text}}/g, slide.description_text || '')\n    .replace(/{{red_banner_text}}/g, slide.red_banner_text || '')\n    .replace(/{{bg_photo_url}}/g, slide.bg_photo_url || '');\n}\n\n// Limpa Mustache vazio que sobrou\nrendered = rendered.replace(/{{[^}]+}}/g, '');\n\nreturn {\n  json: { ...$json, html_rendered: rendered }\n};"
+      },
+      "name": "Renderizar variáveis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost:3000/render",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "html",   "value": "={{ $json.html_rendered }}" },
+            { "name": "width",  "value": "=1080" },
+            { "name": "height", "value": "={{ $json.arquetipo === 'editorial' ? 1350 : 1080 }}" }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "name": "Render PNG (Puppeteer service)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [1560, 300],
+      "notes": "Microserviço Puppeteer rodando na porta 3000 do mesmo VPS.\nVer puppeteer-service/server.js no projeto."
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/carousel-output/{{ $now.format('yyyy-MM-dd-HHmmss') }}-slide-{{ String($json.slide_index + 1).padStart(2, '0') }}.png",
+        "options": {}
+      },
+      "name": "Salvar PNG no disco",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 4. Agregar todos os slides + caption final\n// ============================================\nconst items = $input.all();\nconst first = items[0].json;\n\nreturn [{\n  json: {\n    sucesso: true,\n    arquetipo: first.arquetipo,\n    slides_gerados: items.length,\n    caminho_pngs: items.map(i => i.json.fileName || ''),\n    caption: first.caption,\n    hashtags: first.hashtags,\n    palavra_trigger_dm: first.palavra_trigger_dm,\n    meta: first.meta,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "name": "Resposta final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2000, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (POST /carousel-generate)": {
+      "main": [[{ "node": "Validar briefing", "type": "main", "index": 0 }]]
+    },
+    "Validar briefing": {
+      "main": [[{ "node": "Carregar voice-memory", "type": "main", "index": 0 }]]
+    },
+    "Carregar voice-memory": {
+      "main": [[{ "node": "Mesclar briefing + memory", "type": "main", "index": 0 }]]
+    },
+    "Mesclar briefing + memory": {
+      "main": [[{ "node": "Gerar conteúdo (OpenAI)", "type": "main", "index": 0 }]]
+    },
+    "Gerar conteúdo (OpenAI)": {
+      "main": [[{ "node": "Parse + dispatch slides", "type": "main", "index": 0 }]]
+    },
+    "Parse + dispatch slides": {
+      "main": [[{ "node": "Ler template HTML", "type": "main", "index": 0 }]]
+    },
+    "Ler template HTML": {
+      "main": [[{ "node": "Renderizar variáveis", "type": "main", "index": 0 }]]
+    },
+    "Renderizar variáveis": {
+      "main": [[{ "node": "Render PNG (Puppeteer service)", "type": "main", "index": 0 }]]
+    },
+    "Render PNG (Puppeteer service)": {
+      "main": [[{ "node": "Salvar PNG no disco", "type": "main", "index": 0 }]]
+    },
+    "Salvar PNG no disco": {
+      "main": [[{ "node": "Resposta final", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

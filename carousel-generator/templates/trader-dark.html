@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>{{slide_title}} — Trader Dark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family={{brand_fonte_primaria}}:wght@400;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================
+     ARQUÉTIPO D — TRADER DARK PREMIUM
+     Referência visual: @guilhermecardosox
+     Variáveis vindas de brand-config.json:
+       --bg, --fg, --pos, --neg, --note, --muted, --brand-accent
+     ============================================ */
+
+  :root {
+    --bg:       {{paleta_bg}};
+    --fg:       {{paleta_fg}};
+    --pos:      {{paleta_pos}};
+    --neg:      {{paleta_neg}};
+    --note:     {{paleta_note}};
+    --muted:    {{paleta_muted}};
+    --accent:   {{paleta_brand_accent}};
+
+    --slide-w: 1080px;
+    --slide-h: 1080px;
+    --pad:     88px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: var(--slide-w);
+    height: var(--slide-h);
+    background: var(--bg);
+    color: var(--fg);
+    font-family: '{{brand_fonte_primaria}}', 'Inter', -apple-system, sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .slide {
+    width: var(--slide-w);
+    height: var(--slide-h);
+    padding: var(--pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  /* ============== BRANDING MINIMALISTA ============== */
+  /* Estilo padrão pro @azvdou: foto pequena + @ + selo verificado.
+     Sem logo extra, sem subtítulo no slide. Conteúdo respira. */
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-photo {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #222;
+  }
+  .brand-handle {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .verified {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    background: #1D9BF0;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+  }
+
+  /* ============== TÍTULO PRINCIPAL ============== */
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin: 32px 0;
+  }
+  .title {
+    font-size: 88px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .title-sm { font-size: 64px; }
+  .title-lg { font-size: 110px; }
+
+  /* Acentos cromáticos semânticos */
+  .pos  { color: var(--pos); }
+  .neg  { color: var(--neg); }
+  .note { color: var(--note); }
+  .step-num { color: var(--pos); font-weight: 800; margin-right: 16px; }
+
+  /* Anotação amarela instrucional */
+  .annotation {
+    margin-top: 32px;
+    color: var(--note);
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 780px;
+  }
+
+  /* ============== BLOCO DE GRÁFICO ============== */
+  .chart {
+    margin-top: 36px;
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    overflow: hidden;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #050505;
+    position: relative;
+    min-height: 300px;
+  }
+  .chart img { width: 100%; height: 100%; object-fit: contain; }
+  .chart-placeholder { color: var(--muted); font-size: 18px; padding: 40px; text-align: center; }
+
+  .marker {
+    position: absolute;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 22px;
+  }
+  .marker.buy   { background: var(--pos); color: #000; }
+  .marker.stop  { background: var(--neg); color: #fff; }
+  .marker.note  { background: var(--note); color: #000; }
+
+  /* ============== FOOTER ============== */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  .swipe {
+    font-family: 'Caveat', cursive;
+    font-size: 28px;
+    color: var(--muted);
+  }
+
+  /* ============== VARIANTE: SLIDE CTA ============== */
+  .slide.cta { justify-content: space-between; }
+  .slide.cta .body {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+  .slide.cta .title { font-size: 96px; max-width: 880px; }
+
+</style>
+</head>
+<body>
+
+<div class="slide {{slide_variant}}">
+
+  <!-- BRAND BAR MINIMALISTA — em TODOS os slides -->
+  <!-- Foto + @ + selo verificado. Sem logo. Sem subtítulo. -->
+  <div class="brand-bar">
+    <img class="brand-photo" src="{{brand_foto_perfil_url}}" alt="">
+    <span class="brand-handle">
+      @{{brand_handle}}{{#brand_verificado}}<span class="verified"></span>{{/brand_verificado}}
+    </span>
+  </div>
+
+  <div class="body">
+    <h1 class="title">
+      {{#step_number}}<span class="step-num">{{step_number}}.</span>{{/step_number}}{{title_html}}
+    </h1>
+
+    {{#annotation_text}}<p class="annotation">{{annotation_text}}</p>{{/annotation_text}}
+
+    {{#has_chart}}
+    <div class="chart">
+      {{#chart_image_url}}<img src="{{chart_image_url}}" alt="">{{/chart_image_url}}
+      {{^chart_image_url}}<div class="chart-placeholder">[gráfico]</div>{{/chart_image_url}}
+      {{#markers}}<span class="marker {{type}}" style="top:{{y}}%; left:{{x}}%;">{{label}}</span>{{/markers}}
+    </div>
+    {{/has_chart}}
+  </div>
+
+  <div class="footer">
+    <span>@{{brand_handle}}</span>
+    {{#show_swipe}}<span class="swipe">arrasta →</span>{{/show_swipe}}
+  </div>
+
+</div>
+
+</body>
+</html>

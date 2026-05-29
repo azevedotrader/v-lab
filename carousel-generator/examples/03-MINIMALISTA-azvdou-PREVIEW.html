@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Preview minimalista — @azvdou</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A; --fg: #FFFFFF; --pos: #00E676; --neg: #FF3D3D;
+    --note: #FFD600; --muted: #666666;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0f0f0f; padding: 40px; font-family: 'Inter', sans-serif; color: white; }
+  h1.page-title { text-align: center; margin-bottom: 8px; font-weight: 700; font-size: 24px; }
+  p.page-sub { color: #999; text-align: center; margin-bottom: 32px; font-size: 14px; }
+  .preview-grid { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .slide-wrap { background: white; padding: 12px; border-radius: 8px; }
+  .slide-wrap .label { color: #333; font-size: 12px; font-weight: 600; margin-bottom: 8px; padding: 0 4px; }
+
+  /* ============== BASE SLIDE ============== */
+  .slide {
+    width: 540px; height: 540px;
+    background: var(--bg); color: var(--fg);
+    padding: 44px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ============================================
+     ESTILO 1 — MINIMALISTA (recomendado)
+     foto pequena + @ + selo verificado
+     ============================================ */
+  .brand-min {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-min .photo {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23a8c0d6"/><stop offset="50%" stop-color="%236b87a8"/><stop offset="100%" stop-color="%232a3a4d"/></linearGradient></defs><rect width="100" height="100" fill="url(%23g)"/><circle cx="50" cy="38" r="14" fill="%23d4b896"/><path d="M 20 90 Q 50 60 80 90" fill="%231a1a1a"/></svg>') center/cover;
+    flex-shrink: 0;
+  }
+  .brand-min .handle {
+    font-size: 16px; font-weight: 700; line-height: 1;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .verified {
+    display: inline-block; width: 14px; height: 14px;
+    background: #1D9BF0;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+  }
+
+  /* ============== TÍTULO ============== */
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 16px 0; }
+  .title { font-size: 38px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .pos { color: var(--pos); }
+  .neg { color: var(--neg); }
+  .note { color: var(--note); }
+  .step-num { color: var(--pos); font-weight: 800; margin-right: 8px; }
+  .annotation { margin-top: 12px; color: var(--note); font-size: 13px; font-weight: 500; line-height: 1.4; max-width: 360px; }
+  .chart { margin-top: 14px; border: 1px solid #1f1f1f; border-radius: 8px; flex: 1; background: #050505; position: relative; min-height: 100px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .candles { display: flex; align-items: end; gap: 4px; height: 70%; padding: 16px; }
+  .candle { width: 7px; }
+  .candle.green { background: var(--pos); }
+  .candle.red { background: var(--neg); }
+  .marker { position: absolute; font-weight: 700; padding: 3px 7px; border-radius: 3px; font-size: 10px; }
+  .marker.buy { background: var(--pos); color: #000; }
+  .marker.stop { background: var(--neg); color: #fff; }
+
+  /* ============== FOOTER ============== */
+  .footer { display: flex; justify-content: space-between; align-items: flex-end; color: var(--muted); font-size: 10px; margin-top: 8px; }
+  .swipe { font-family: 'Caveat', cursive; font-size: 14px; color: var(--muted); }
+
+  /* ============== CTA ============== */
+  .slide.cta .body { justify-content: center; align-items: center; text-align: center; }
+  .slide.cta .title { font-size: 42px; text-align: center; max-width: 440px; }
+
+  /* ============================================
+     ESTILO 2 — MARCA D'ÁGUA (alternativa premium)
+     ============================================ */
+  .brand-watermark {
+    position: absolute;
+    bottom: 22px; right: 32px;
+    font-size: 11px; font-weight: 600;
+    color: var(--muted); opacity: 0.5;
+    display: flex; align-items: center; gap: 4px;
+  }
+
+  /* ============================================
+     SEÇÃO COMPARATIVA
+     ============================================ */
+  .section { margin-top: 48px; }
+  .section h2 {
+    color: white; font-size: 18px; font-weight: 700;
+    margin-bottom: 4px; padding-left: 12px;
+    border-left: 3px solid var(--pos);
+  }
+  .section .desc { color: #888; font-size: 13px; margin-bottom: 20px; padding-left: 12px; }
+
+  .info-box {
+    background: #1a1a1a; padding: 24px; max-width: 800px;
+    margin: 48px auto 0; border-radius: 12px; font-size: 14px;
+    border: 1px solid #2a2a2a;
+  }
+  .info-box h3 { color: var(--pos); margin-bottom: 12px; font-size: 15px; }
+  .info-box ul { margin-left: 20px; line-height: 1.8; }
+  .info-box code { background: #2a2a2a; padding: 2px 6px; border-radius: 3px; font-size: 12px; color: var(--note); }
+  .info-box .note-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid #333; color: #ccc; }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Branding Minimalista — @azvdou</h1>
+<p class="page-sub">
+  Foto pequena + <strong style="color: #00E676;">@</strong> + selo verificado.<br>
+  Sem logo. Sem subtítulo no slide. O conteúdo respira.
+</p>
+
+<!-- ============================================
+     SEÇÃO 1 — Estilo Minimalista (RECOMENDADO)
+     ============================================ -->
+<div class="section">
+  <h2>Estilo 1 — Minimalista (recomendado pro seu perfil)</h2>
+  <p class="desc">Foto + @azvdou + selo verificado. Discreto, autoridade implícita, deixa o conteúdo brilhar.</p>
+</div>
+
+<div class="preview-grid">
+
+  <!-- SLIDE 1 — CAPA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 1 — Capa</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <span class="handle">@azvdou <span class="verified"></span></span>
+      </div>
+      <div class="body">
+        <h1 class="title">Como a manipulação institucional <span class="neg">drena</span> sua conta sem você perceber<span class="pos">.</span></h1>
+        <div class="chart">
+          <div class="candles">
+            <div class="candle green" style="height: 30%;"></div>
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 50%;"></div>
+            <div class="candle red" style="height: 60%;"></div>
+            <div class="candle green" style="height: 70%;"></div>
+            <div class="candle red" style="height: 35%;"></div>
+            <div class="candle green" style="height: 55%;"></div>
+            <div class="candle red" style="height: 75%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+          <span class="marker buy" style="bottom: 30%; left: 25%;">Liquidez</span>
+          <span class="marker stop" style="bottom: 50%; left: 60%;">Stop hunt</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — TÉCNICA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 2 — Conteúdo</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <span class="handle">@azvdou <span class="verified"></span></span>
+      </div>
+      <div class="body">
+        <h1 class="title"><span class="step-num">1.</span>O <span class="note">stop hunt</span> sempre acontece em zonas de liquidez óbvia<span class="pos">.</span></h1>
+        <p class="annotation">Topos e fundos recentes acumulam ordens stop. Os institucionais sabem onde estão e vão buscar.</p>
+        <div class="chart">
+          <div class="candles">
+            <div class="candle red" style="height: 30%;"></div>
+            <div class="candle green" style="height: 35%;"></div>
+            <div class="candle green" style="height: 70%;"></div>
+            <div class="candle red" style="height: 90%;"></div>
+            <div class="candle green" style="height: 50%;"></div>
+            <div class="candle green" style="height: 65%;"></div>
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 80%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+          <span class="marker stop" style="bottom: 65%; left: 35%;">Stop Hunt</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — CTA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 3 — CTA</div>
+    <div class="slide cta">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <span class="handle">@azvdou <span class="verified"></span></span>
+      </div>
+      <div class="body">
+        <h1 class="title">Já <span class="pos">salva</span> e compartilha com outros traders<span class="pos">!</span></h1>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ============================================
+     SEÇÃO 2 — Estilo Marca D'Água (alternativa)
+     ============================================ -->
+<div class="section">
+  <h2>Estilo 2 — Marca d'água (alternativa premium)</h2>
+  <p class="desc">@ no canto inferior direito. Quase invisível, mas autoria fica registrada. Bom pra slides com muito conteúdo visual.</p>
+</div>
+
+<div class="preview-grid">
+
+  <div class="slide-wrap">
+    <div class="label">SLIDE — Marca d'água discreta</div>
+    <div class="slide">
+      <div style="height: 32px;"></div>
+      <div class="body">
+        <h1 class="title">Smart Money não é teoria. É <span class="pos">leitura de fluxo</span> em tempo real<span class="pos">.</span></h1>
+        <div class="chart" style="margin-top: 20px;">
+          <div class="candles">
+            <div class="candle green" style="height: 30%;"></div>
+            <div class="candle green" style="height: 45%;"></div>
+            <div class="candle red" style="height: 55%;"></div>
+            <div class="candle green" style="height: 65%;"></div>
+            <div class="candle green" style="height: 80%;"></div>
+            <div class="candle red" style="height: 70%;"></div>
+            <div class="candle green" style="height: 90%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="brand-watermark">
+        @azvdou <span class="verified"></span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="info-box">
+  <h3>O que mudou:</h3>
+  <ul>
+    <li>✓ Handle correto: <code>@azvdou</code> (com selo verificado azul Twitter)</li>
+    <li>✓ Foto de perfil: avatar circular em todos os slides</li>
+    <li>✓ <strong>Sem logo</strong> — quando o @ é forte e verificado, logo só polui</li>
+    <li>✓ <strong>Sem subtítulo no slide</strong> — "Especialista em Smart Money | 9 anos de daytrade" fica só no system prompt da IA pra contexto, não vai pro slide</li>
+    <li>✓ Branding ocupa <strong>32px de altura</strong> (era 60px antes) — sobra mais espaço pro conteúdo</li>
+    <li>✓ Conteúdo dos slides reflete seu posicionamento real: <strong>Smart Money + manipulação institucional + stop hunt + leitura de fluxo</strong></li>
+  </ul>
+
+  <div class="note-block">
+    <strong style="color: #FFD600;">Pra usar de verdade:</strong>
+    <ol style="margin-left: 20px; margin-top: 8px; line-height: 1.8;">
+      <li>Salva sua foto de perfil real do Instagram em algum host (Imgur, Cloudinary)</li>
+      <li>Cola a URL no <code>foto_perfil_url</code> do <code>brand-config.json</code></li>
+      <li>Pronto — todos os PNGs gerados vão sair com sua foto e <strong>@azvdou</strong> ✓
+      </li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>

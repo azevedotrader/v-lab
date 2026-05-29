@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Storyboard Reel — {{tema}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #f5f5f5;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #1a1a1a;
+    line-height: 1.5;
+    padding: 32px 16px;
+  }
+
+  /* ============================================
+     STORYBOARD HEADER
+     ============================================ */
+  .storyboard {
+    max-width: 920px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+
+  .header {
+    background: linear-gradient(135deg, #0A0A0A 0%, #1a1a1a 100%);
+    color: white;
+    padding: 32px 40px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    color: #999;
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .meta-item {
+    background: rgba(255,255,255,0.06);
+    padding: 12px;
+    border-radius: 8px;
+  }
+  .meta-item .label {
+    color: #999;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .meta-item .value {
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  /* ============================================
+     CENAS (timeline visual)
+     ============================================ */
+  .cenas {
+    padding: 32px 40px;
+  }
+
+  .section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #666;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5e5e5;
+  }
+
+  .cena {
+    background: #fafafa;
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    border-left: 4px solid #ddd;
+  }
+  .cena.cena-hook       { border-left-color: #FF3D3D; background: #FFF5F5; }
+  .cena.cena-retencao   { border-left-color: #FFD600; background: #FFFDF0; }
+  .cena.cena-cta        { border-left-color: #00BA7C; background: #F0FDF7; }
+  .cena.cena-payoff     { border-left-color: #1D9BF0; background: #F0F8FE; }
+
+  .cena-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #ddd;
+  }
+  .cena-titulo {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .cena-tempo {
+    background: #0A0A0A;
+    color: white;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .cena-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cena-bloco {
+    display: flex;
+    gap: 16px;
+    padding: 8px 0;
+  }
+  .cena-bloco .label {
+    flex-shrink: 0;
+    width: 180px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #666;
+    font-weight: 700;
+    padding-top: 2px;
+  }
+  .cena-bloco .value {
+    flex: 1;
+    font-size: 15px;
+    color: #1a1a1a;
+  }
+  .cena-bloco .value.fala {
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.4;
+    color: #0a0a0a;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border-left: 3px solid #1D9BF0;
+  }
+  .cena-bloco .value pre {
+    background: #0A0A0A;
+    color: white;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: pre-wrap;
+    line-height: 1.3;
+  }
+  .cena-bloco.extra .value {
+    background: #FFF8DC;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #5a4500;
+  }
+
+  /* ============================================
+     SEÇÕES AUXILIARES (audio, pos-prod, caption)
+     ============================================ */
+  .auxiliares {
+    background: #fafafa;
+    padding: 32px 40px;
+    border-top: 1px solid #e5e5e5;
+  }
+
+  .grid-aux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .aux-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px 24px;
+    border: 1px solid #eaeaea;
+  }
+  .aux-card h3 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #666;
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+  .aux-card p { font-size: 14px; line-height: 1.5; }
+  .aux-card .key { font-weight: 700; color: #1a1a1a; }
+
+  .caption-card {
+    grid-column: 1 / -1;
+    background: white;
+  }
+  .caption-card .caption-text {
+    font-size: 14px;
+    line-height: 1.6;
+    background: #f5f5f5;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-top: 8px;
+    white-space: pre-wrap;
+  }
+  .hashtags {
+    margin-top: 12px;
+    color: #1D9BF0;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* ============================================
+     FOOTER
+     ============================================ */
+  .footer {
+    padding: 24px 40px;
+    color: #999;
+    font-size: 12px;
+    text-align: center;
+    border-top: 1px solid #eaeaea;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .storyboard { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="storyboard">
+
+  <div class="header">
+    <h1>🎬 Storyboard do Reel</h1>
+    <div class="subtitle">Folha de planejamento — use durante a gravação para não esquecer nenhum elemento</div>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="label">Duração</div>
+        <div class="value">{{duracao}}s</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Fórmula do hook</div>
+        <div class="value">{{hook_formula}}</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Objetivo</div>
+        <div class="value">{{objetivo}}</div>
+      </div>
+      <div class="meta-item">
+        <div class="label">Criador</div>
+        <div class="value">@{{brand_handle}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cenas">
+    <div class="section-title">Roteiro cena a cena</div>
+    {{cenas_html}}
+  </div>
+
+  <div class="auxiliares">
+    <div class="section-title">Áudio + Pós-produção</div>
+
+    <div class="grid-aux">
+      <div class="aux-card">
+        <h3>🔊 Áudio</h3>
+        <p><span class="key">Voz:</span> {{audio_voz}}</p>
+        <p><span class="key">Música de fundo:</span> {{audio_musica}}</p>
+        <p><span class="key">SFX:</span><br>{{audio_sfx}}</p>
+      </div>
+
+      <div class="aux-card">
+        <h3>🎨 Edição</h3>
+        <p><span class="key">Ritmo de corte:</span> {{ritmo_corte}}</p>
+        <p><span class="key">Filtro de cor:</span> {{filtro_cor}}</p>
+        <p><span class="key">Captions:</span> branco bold sobre fundo escuro semi-transparente</p>
+      </div>
+
+      <div class="aux-card caption-card">
+        <h3>📝 Caption do post (cole no Instagram)</h3>
+        <div class="caption-text">{{captions_full}}</div>
+        <div class="hashtags">{{hashtags}}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Gerado pelo Reels Generator · @{{brand_handle}} · Imprima ou abra no celular pra usar durante a gravação
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Minimalista Clean — @azvdou (estilo Renato Duran)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --fg: #0A0A0A;
+    --muted: #999999;
+    --hl-yellow: #FFE94A;
+    --hl-red: #E63946;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1a1a; padding: 40px; font-family: 'Inter', sans-serif; color: white; }
+  h1.page-title { text-align: center; margin-bottom: 8px; font-weight: 700; font-size: 24px; }
+  p.page-sub { color: #999; text-align: center; margin-bottom: 32px; font-size: 14px; }
+  .preview-grid { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .slide-wrap { background: white; padding: 12px 12px 4px; border-radius: 8px; }
+  .slide-wrap .label { color: #333; font-size: 12px; font-weight: 600; margin-bottom: 8px; padding: 0 4px; }
+
+  /* ============================================
+     SLIDE BASE — fundo branco vertical 4:5
+     (igual @renatoduran07 e @daniel.traders)
+     ============================================ */
+  .slide {
+    width: 432px;
+    height: 540px;       /* 4:5 vertical, igual Renato */
+    background: var(--bg);
+    color: var(--fg);
+    padding: 32px 36px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ============== BRANDING (minimalista no topo) ============== */
+  .brand-min {
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 28px;
+  }
+  .brand-min .photo {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%23a8c0d6"/><stop offset="50%" stop-color="%236b87a8"/><stop offset="100%" stop-color="%232a3a4d"/></linearGradient></defs><rect width="100" height="100" fill="url(%23g)"/><circle cx="50" cy="38" r="14" fill="%23d4b896"/><path d="M 20 90 Q 50 60 80 90" fill="%231a1a1a"/></svg>') center/cover;
+    flex-shrink: 0;
+  }
+  .brand-min .name {
+    font-size: 11px; font-weight: 700; line-height: 1.1;
+    color: #0a0a0a;
+  }
+  .brand-min .handle {
+    font-size: 9px; line-height: 1.1; color: var(--muted);
+    display: flex; align-items: center; gap: 3px;
+  }
+  .brand-min .verified {
+    display: inline-block; width: 10px; height: 10px;
+    background: #1D9BF0;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+  }
+
+  /* ============== TÍTULO HUGE (igual Renato) ============== */
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .title {
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: var(--fg);
+  }
+  .title.sm { font-size: 48px; }
+  .title.lg { font-size: 72px; }
+
+  /* ============== HIGHLIGHT AMARELO PÍLULA ============== */
+  /* Estilo Renato: pílula amarela atrás da palavra-chave */
+  .hl {
+    background: var(--hl-yellow);
+    padding: 2px 12px 6px 12px;
+    border-radius: 6px;
+    /* permite quebra de linha mantendo highlight */
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+    display: inline;
+  }
+
+  /* Variantes de cor */
+  .hl-red { background: var(--hl-red); color: white; }
+
+  /* Texto colorido (sem pílula) */
+  .red { color: var(--hl-red); }
+  .yellow-text { color: #d4a000; }
+
+  /* ============== SUBTÍTULO EM PARÊNTESES ============== */
+  .subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 24px;
+    line-height: 1.3;
+  }
+
+  /* ============== LISTAS ============== */
+  .checklist {
+    margin-top: 16px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .checklist .item { margin-bottom: 6px; }
+
+  /* ============== FOOTER ============== */
+  .footer {
+    margin-top: auto;
+    padding-top: 16px;
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ============== SLIDE CTA ============== */
+  .slide.cta .body { justify-content: center; text-align: left; }
+
+  /* ============== INFO BOX ============== */
+  .info-box {
+    background: #1a1a1a; padding: 24px; max-width: 800px;
+    margin: 48px auto 0; border-radius: 12px; font-size: 14px;
+    border: 1px solid #2a2a2a; color: white;
+  }
+  .info-box h3 { color: #FFE94A; margin-bottom: 12px; font-size: 15px; }
+  .info-box ul { margin-left: 20px; line-height: 1.8; }
+  .info-box code { background: #2a2a2a; padding: 2px 6px; border-radius: 3px; font-size: 12px; color: #FFE94A; }
+
+  .section h2 {
+    color: white; font-size: 18px; font-weight: 700;
+    margin-bottom: 4px; padding-left: 12px;
+    border-left: 3px solid #FFE94A;
+  }
+  .section .desc { color: #888; font-size: 13px; margin-bottom: 20px; padding-left: 12px; }
+  .section { margin-top: 48px; }
+</style>
+</head>
+<body>
+
+<h1 class="page-title">Minimalista Clean — @azvdou</h1>
+<p class="page-sub">
+  Estilo <strong style="color: #FFE94A;">@renatoduran07</strong>: branco puro + tipografia preta gigante + pílula amarela.<br>
+  Aplicado ao seu nicho (Smart Money + manipulação institucional).
+</p>
+
+<!-- ============================================
+     CARROSSEL EXEMPLO — 5 slides
+     ============================================ -->
+<div class="section">
+  <h2>Carrossel exemplo: "Sinais de manipulação que ninguém te conta"</h2>
+  <p class="desc">5 slides — capa + 3 sinais + CTA. Tipografia gigante, highlights amarelos, branding minimalista no topo.</p>
+</div>
+
+<div class="preview-grid">
+
+  <!-- SLIDE 1 — CAPA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 1 — Capa</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">3 sinais de <span class="hl">manipulação</span> que <span class="hl">ninguém</span> te conta</h1>
+        <p class="subtitle">(e que estão acontecendo no seu gráfico agora)</p>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+        <span>arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — SINAL 1 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 2 — Sinal 1</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title sm">Stop em <span class="hl">topo redondo</span> bem visível</h1>
+        <p class="subtitle">(quanto mais "óbvio" for o stop, mais o smart money vai buscar)</p>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+        <span>1/4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — SINAL 2 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 3 — Sinal 2</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title sm">Romper, <span class="hl">voltar</span> e prosseguir</h1>
+        <p class="subtitle">(o famoso "fakeout" que pega 95% dos traders)</p>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+        <span>2/4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — SINAL 3 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 4 — Sinal 3</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title sm">Volume <span class="hl">explode</span> sem motivo aparente</h1>
+        <p class="subtitle">(institucional posicionando antes do movimento real)</p>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+        <span>3/4</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 — CTA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 5 — CTA</div>
+    <div class="slide cta">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">Comenta <span class="hl">SMART</span> que eu te mando o checklist completo no direct</h1>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============================================
+     SEÇÃO 2 — Replica do post viral do Renato
+     ============================================ -->
+<div class="section">
+  <h2>Replica direta da capa do Renato</h2>
+  <p class="desc">Pra você ver que a estética bate exatamente. Mesmo padrão, adaptado pro seu @azvdou.</p>
+</div>
+
+<div class="preview-grid">
+  <div class="slide-wrap">
+    <div class="label">"sem ideia para postar hoje?" — versão azvdou</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title">sem operação <span class="hl">lucrativa</span> hoje?</h1>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-wrap">
+    <div class="label">"06 Prompts Carrosséis Virais" — versão azvdou</div>
+    <div class="slide">
+      <div class="brand-min">
+        <div class="photo"></div>
+        <div>
+          <div class="name">Lucas Azevedo</div>
+          <div class="handle">@azvdou <span class="verified"></span></div>
+        </div>
+      </div>
+      <div class="body">
+        <h1 class="title sm">06 <span class="hl">Sinais</span> de <span class="hl">Manipulação</span></h1>
+        <p class="subtitle">(pra identificar em menos de 30 segundos no gráfico)</p>
+      </div>
+      <div class="footer">
+        <span>@azvdou</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="info-box">
+  <h3>Como mesclar os 2 estilos:</h3>
+  <ul>
+    <li>✓ Quando você gerar um carrossel, escolhe o <code>arquetipo</code>:
+      <ul style="margin-top: 8px;">
+        <li><code>"trader_dark"</code> → estilo dark com gráfico de candlestick (Guilherme Cardoso)</li>
+        <li><code>"minimalist"</code> → estilo CLEAN branco igual o Renato (este preview)</li>
+      </ul>
+    </li>
+    <li>✓ Mesmo branding (foto + @azvdou + selo) aparece nos 2 estilos</li>
+    <li>✓ Mesma IA escrevendo as copies, só muda o template visual</li>
+    <li>✓ Pode misturar na sua semana: 1 carrossel técnico (trader_dark) + 1 carrossel motivacional/insight (minimalist)</li>
+  </ul>
+
+  <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #333; color: #ccc;">
+    <strong style="color: #FFE94A;">Como decidir o estilo do post:</strong>
+    <table style="width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 13px;">
+      <thead>
+        <tr style="border-bottom: 1px solid #444;">
+          <th style="text-align: left; padding: 8px 0;">Tipo de conteúdo</th>
+          <th style="text-align: left; padding: 8px 0;">Estilo recomendado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid #2a2a2a;">
+          <td style="padding: 8px 0;">Análise técnica com gráfico</td>
+          <td style="padding: 8px 0; color: #00E676;">trader_dark</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #2a2a2a;">
+          <td style="padding: 8px 0;">Insight, dica, lista de regras</td>
+          <td style="padding: 8px 0; color: #FFE94A;">minimalist (clean)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid #2a2a2a;">
+          <td style="padding: 8px 0;">Storytelling, paradoxo, opinião</td>
+          <td style="padding: 8px 0; color: #1D9BF0;">twitter_quote</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0;">Lançamento, autoridade premium</td>
+          <td style="padding: 8px 0; color: #E8451F;">editorial</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+</body>
+</html>
