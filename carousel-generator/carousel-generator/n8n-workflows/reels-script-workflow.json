@@ -1,0 +1,135 @@
+{
+  "name": "Reels Script Generator — gera roteiro + storyboard pra você gravar",
+  "_doc": "Recebe um briefing (tema/duração/objetivo), IA gera roteiro completo de Reel com hook, retenção, CTA e loop, e renderiza um storyboard HTML como folha de planejamento pra você usar na hora de gravar.",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reels-generate",
+        "responseMode": "lastNode"
+      },
+      "name": "Webhook (POST /reels-generate)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 1. Validar briefing\n// ============================================\nconst body = $input.first().json.body || $input.first().json;\n\nconst required = ['tema', 'duracao_alvo'];\nfor (const f of required) {\n  if (!body[f]) throw new Error(`Campo obrigatório faltando: ${f}`);\n}\n\nconst duracoesValidas = [15, 30, 60, 90];\nif (!duracoesValidas.includes(body.duracao_alvo)) {\n  throw new Error('duracao_alvo deve ser 15, 30, 60 ou 90');\n}\n\nconst briefing = {\n  tema: body.tema,\n  nicho: body.nicho || 'trading',\n  duracao_alvo: body.duracao_alvo,\n  objetivo: body.objetivo || 'engajar',\n  formato_visual: body.formato_visual || 'mix',\n  tom: body.tom || 'tecnico',\n  palavra_trigger_dm: body.palavra_trigger_dm || null\n};\n\nreturn { json: { briefing } };"
+      },
+      "name": "Validar briefing",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/brand-config.json"
+      },
+      "name": "Carregar brand-config",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const brand = JSON.parse($input.first().json.data);\nconst briefing = $('Validar briefing').first().json.briefing;\n\nreturn { json: { ...briefing, brand: brand.identidade, nicho_detalhado: brand.nicho } };"
+      },
+      "name": "Mesclar briefing + brand",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "modelId": { "__rl": true, "value": "gpt-4o", "mode": "list" },
+        "messages": {
+          "values": [
+            { "role": "system", "content": "=COLE_AQUI_O_CONTEUDO_DE_reels-script-prompt.md" },
+            { "role": "user", "content": "={{ JSON.stringify($json) }}" }
+          ]
+        },
+        "jsonOutput": true,
+        "options": { "temperature": 0.85, "maxTokens": 4000 }
+      },
+      "name": "IA — gerar roteiro do Reel",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [1120, 300],
+      "credentials": {
+        "openAiApi": { "id": "REPLACE_ME", "name": "OpenAI API" }
+      },
+      "notes": "Use gpt-4o (qualidade superior pra reels — vale o custo extra de ~R$ 0,30 por roteiro). gpt-4o-mini gera reel ok mas perde nuance no hook."
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 2. Parse roteiro + carregar template storyboard\n// ============================================\nconst response = $input.first().json;\nconst content = response.message?.content || response.choices?.[0]?.message?.content || response;\nconst roteiro = typeof content === 'string' ? JSON.parse(content) : content;\n\nreturn { json: { roteiro } };"
+      },
+      "name": "Parse roteiro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/templates/reels-storyboard.html"
+      },
+      "name": "Ler template storyboard",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// 3. Renderizar storyboard HTML com roteiro\n// ============================================\nconst html = $input.first().binary?.data\n  ? Buffer.from($input.first().binary.data.data, 'base64').toString('utf-8')\n  : $input.first().json.data;\n\nconst roteiro = $('Parse roteiro').first().json.roteiro;\nconst brand = $('Mesclar briefing + brand').first().json.brand;\n\n// Gera blocos HTML pra cada cena (hook + retencao + cta + payoff)\nlet cenasHtml = '';\n\n// HOOK\nif (roteiro.hook) {\n  cenasHtml += renderCena({\n    titulo: '🎬 HOOK — primeiros 1.5s (CRÍTICO)',\n    tempo: roteiro.hook.tempo,\n    fala: roteiro.hook.fala,\n    visual: roteiro.hook.enquadramento || roteiro.hook.expressao_facial,\n    texto_tela: typeof roteiro.hook.texto_na_tela === 'object' ? `${roteiro.hook.texto_na_tela.linha1}\\n${roteiro.hook.texto_na_tela.linha2 || ''}` : roteiro.hook.texto_na_tela,\n    extra: roteiro.hook.som_complementar,\n    classe: 'cena-hook'\n  });\n}\n\n// RETENÇÃO (pode ter 2-4 cenas)\nif (Array.isArray(roteiro.retencao)) {\n  roteiro.retencao.forEach((c, i) => {\n    cenasHtml += renderCena({\n      titulo: `📍 Cena ${i + 1} — Retenção`,\n      tempo: c.tempo,\n      fala: c.fala,\n      visual: c.visual,\n      b_roll: c.b_roll,\n      texto_tela: c.texto_na_tela,\n      pattern_interrupt: c.pattern_interrupt,\n      classe: 'cena-retencao'\n    });\n  });\n}\n\n// CTA\nif (roteiro.cta) {\n  const ctaTextoTela = typeof roteiro.cta.texto_na_tela === 'object' ? roteiro.cta.texto_na_tela.linha1 : roteiro.cta.texto_na_tela;\n  cenasHtml += renderCena({\n    titulo: '👉 CTA',\n    tempo: roteiro.cta.tempo,\n    fala: roteiro.cta.fala,\n    visual: roteiro.cta.visual,\n    texto_tela: ctaTextoTela,\n    classe: 'cena-cta'\n  });\n}\n\n// PAYOFF + LOOP\nif (roteiro.payoff_loop) {\n  cenasHtml += renderCena({\n    titulo: '🔁 PAYOFF + LOOP BACK (gera replay)',\n    tempo: roteiro.payoff_loop.tempo,\n    fala: roteiro.payoff_loop.fala,\n    visual: roteiro.payoff_loop.visual,\n    texto_tela: roteiro.payoff_loop.texto_na_tela,\n    extra: roteiro.payoff_loop.loop_back_explicacao,\n    classe: 'cena-payoff'\n  });\n}\n\nfunction renderCena(c) {\n  return `\n  <div class=\"cena ${c.classe || ''}\">\n    <div class=\"cena-header\">\n      <span class=\"cena-titulo\">${c.titulo}</span>\n      <span class=\"cena-tempo\">${c.tempo}</span>\n    </div>\n    <div class=\"cena-body\">\n      <div class=\"cena-bloco\">\n        <div class=\"label\">📢 Fala</div>\n        <div class=\"value fala\">\"${c.fala || ''}\"</div>\n      </div>\n      ${c.visual ? `<div class=\"cena-bloco\"><div class=\"label\">🎥 Enquadramento / Visual</div><div class=\"value\">${c.visual}</div></div>` : ''}\n      ${c.b_roll ? `<div class=\"cena-bloco\"><div class=\"label\">🎞 B-roll</div><div class=\"value\">${c.b_roll}</div></div>` : ''}\n      ${c.texto_tela ? `<div class=\"cena-bloco\"><div class=\"label\">📝 Texto na tela</div><div class=\"value\"><pre>${c.texto_tela}</pre></div></div>` : ''}\n      ${c.pattern_interrupt ? `<div class=\"cena-bloco\"><div class=\"label\">⚡ Pattern Interrupt</div><div class=\"value\">${c.pattern_interrupt}</div></div>` : ''}\n      ${c.extra ? `<div class=\"cena-bloco extra\"><div class=\"label\">💡 Nota</div><div class=\"value\">${c.extra}</div></div>` : ''}\n    </div>\n  </div>`;\n}\n\nlet rendered = html\n  .replace(/{{tema}}/g, roteiro.meta?.formato || '')\n  .replace(/{{duracao}}/g, roteiro.meta?.duracao_segundos || '')\n  .replace(/{{hook_formula}}/g, roteiro.meta?.hook_formula || '')\n  .replace(/{{objetivo}}/g, roteiro.meta?.objetivo || '')\n  .replace(/{{brand_handle}}/g, brand.handle || '')\n  .replace(/{{brand_nome}}/g, brand.nome_exibicao || '')\n  .replace(/{{cenas_html}}/g, cenasHtml)\n  .replace(/{{audio_voz}}/g, roteiro.audio?.voz || '')\n  .replace(/{{audio_musica}}/g, roteiro.audio?.musica_fundo?.sugestao || '')\n  .replace(/{{audio_sfx}}/g, (roteiro.audio?.sfx || []).join('<br>'))\n  .replace(/{{ritmo_corte}}/g, roteiro.pos_producao?.ritmo_corte || '')\n  .replace(/{{filtro_cor}}/g, roteiro.pos_producao?.filtro_cor || '')\n  .replace(/{{captions_full}}/g, (roteiro.captions_full || '').replace(/\\\\n/g, '<br>'))\n  .replace(/{{hashtags}}/g, (roteiro.hashtags || []).join(' '));\n\nreturn { json: { html_storyboard: rendered, roteiro } };"
+      },
+      "name": "Renderizar storyboard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 300]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/carousel-generator/output/reels-{{ $now.format('yyyy-MM-dd-HHmmss') }}-storyboard.html",
+        "dataPropertyName": "html_storyboard"
+      },
+      "name": "Salvar storyboard HTML",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [2000, 300]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/carousel-generator/output/reels-{{ $now.format('yyyy-MM-dd-HHmmss') }}-roteiro.json"
+      },
+      "name": "Salvar roteiro JSON",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [2000, 460]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst storyboard = items.find(i => i.json.fileName?.includes('storyboard'));\nconst roteiro = items.find(i => i.json.fileName?.includes('roteiro'));\n\nreturn [{\n  json: {\n    sucesso: true,\n    tipo: 'reel',\n    storyboard_html: storyboard?.json?.fileName,\n    roteiro_json: roteiro?.json?.fileName,\n    duracao_segundos: $('Renderizar storyboard').first().json.roteiro.meta?.duracao_segundos,\n    timestamp: new Date().toISOString(),\n    instrucoes: 'Abra o storyboard HTML no navegador pra ver o roteiro completo formatado. Use como folha de planejamento ao gravar.'\n  }\n}];"
+      },
+      "name": "Resposta final",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [2220, 380]
+    }
+  ],
+  "connections": {
+    "Webhook (POST /reels-generate)": { "main": [[{ "node": "Validar briefing", "type": "main", "index": 0 }]] },
+    "Validar briefing":               { "main": [[{ "node": "Carregar brand-config", "type": "main", "index": 0 }]] },
+    "Carregar brand-config":          { "main": [[{ "node": "Mesclar briefing + brand", "type": "main", "index": 0 }]] },
+    "Mesclar briefing + brand":       { "main": [[{ "node": "IA — gerar roteiro do Reel", "type": "main", "index": 0 }]] },
+    "IA — gerar roteiro do Reel":     { "main": [[{ "node": "Parse roteiro", "type": "main", "index": 0 }]] },
+    "Parse roteiro":                  { "main": [[{ "node": "Ler template storyboard", "type": "main", "index": 0 }]] },
+    "Ler template storyboard":        { "main": [[{ "node": "Renderizar storyboard", "type": "main", "index": 0 }]] },
+    "Renderizar storyboard":          { "main": [[{ "node": "Salvar storyboard HTML", "type": "main", "index": 0 }, { "node": "Salvar roteiro JSON", "type": "main", "index": 0 }]] },
+    "Salvar storyboard HTML":         { "main": [[{ "node": "Resposta final", "type": "main", "index": 0 }]] },
+    "Salvar roteiro JSON":            { "main": [[{ "node": "Resposta final", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

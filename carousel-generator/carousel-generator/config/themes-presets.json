@@ -1,0 +1,138 @@
+{
+  "_doc": "Biblioteca de 8 temas curados pro arquétipo Minimalist Clean. Cada tema = combinação cor de pílula + fonte que funcionam bem juntas. Pra usar: copie o tema escolhido pro brand-config.json no campo 'tema_ativo'.",
+
+  "presets": {
+
+    "amarelo_classico": {
+      "_descricao": "PADRÃO. Estilo @renatoduran07 puro. Amarelo flúor + Inter Black. Funciona em qualquer nicho.",
+      "hl_color":    "#FFE94A",
+      "hl_text":     "#0A0A0A",
+      "bg":          "#FFFFFF",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "Inter",
+      "fonte_weights": "400;500;600;700;800;900",
+      "vibe": "neutro / educativo / direto",
+
+      "tamanhos_titulo": {
+        "_doc": "Tamanhos em pixels pra produção (1080x1350). Cada classe corresponde a um range de palavras. Edite à vontade.",
+        "xl": 160,
+        "lg": 130,
+        "md": 105,
+        "sm": 85,
+        "xs": 70
+      },
+      "tamanho_subtitulo":   38,
+      "tamanho_brand_handle": 18,
+      "tamanho_brand_name":   22,
+      "padding_pilula": "0 32px 14px 32px",
+      "border_radius_pilula": 22
+    },
+
+    "neon_lime": {
+      "_descricao": "Verde lima neon + Sora. Pegada techie, moderna, premium. Boa pra crypto/tech.",
+      "hl_color":    "#CCFF00",
+      "hl_text":     "#0A0A0A",
+      "bg":          "#FFFFFF",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "Sora",
+      "fonte_weights": "400;500;600;700;800",
+      "vibe": "moderno / tech / crypto"
+    },
+
+    "trader_money_green": {
+      "_descricao": "Verde dinheiro + Manrope. Pegada de mercado financeiro, autoridade. Pro nicho de trading.",
+      "hl_color":    "#00E676",
+      "hl_text":     "#0A0A0A",
+      "bg":          "#FFFFFF",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "Manrope",
+      "fonte_weights": "400;500;600;700;800",
+      "vibe": "financeiro / autoridade / lucro"
+    },
+
+    "rosa_atencao": {
+      "_descricao": "Rosa choque + Plus Jakarta Sans. Pega atenção no feed, pegada feminina/lifestyle.",
+      "hl_color":    "#FF3D9A",
+      "hl_text":     "#FFFFFF",
+      "bg":          "#FFFFFF",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "Plus Jakarta Sans",
+      "fonte_weights": "400;500;600;700;800",
+      "vibe": "atenção / lifestyle / feminino"
+    },
+
+    "laranja_editorial": {
+      "_descricao": "Laranja vibrante + DM Sans. Estilo Jennifer Setti adaptado pro minimalista. Editorial premium.",
+      "hl_color":    "#FF6B35",
+      "hl_text":     "#FFFFFF",
+      "bg":          "#FAF7F2",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "DM Sans",
+      "fonte_weights": "400;500;600;700;800;900",
+      "vibe": "editorial / premium / lifestyle"
+    },
+
+    "ciano_eletrico": {
+      "_descricao": "Ciano elétrico + Space Grotesk. Pegada SaaS/tech B2B, futurista.",
+      "hl_color":    "#00D4FF",
+      "hl_text":     "#0A0A0A",
+      "bg":          "#FFFFFF",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "Space Grotesk",
+      "fonte_weights": "400;500;600;700",
+      "vibe": "saas / b2b / futurista"
+    },
+
+    "vermelho_urgencia": {
+      "_descricao": "Vermelho impactante + Bricolage Grotesque. Pegada de urgência, alerta. Pra hooks provocativos.",
+      "hl_color":    "#FF2E2E",
+      "hl_text":     "#FFFFFF",
+      "bg":          "#FFFFFF",
+      "fg":          "#0A0A0A",
+      "fonte_primaria": "Bricolage Grotesque",
+      "fonte_weights": "400;500;600;700;800",
+      "vibe": "urgência / alerta / provocativo"
+    },
+
+    "noir_premium": {
+      "_descricao": "Inverte tudo: fundo PRETO + pílula branca + fonte serif italic. Pegada noir/luxo.",
+      "hl_color":    "#FFFFFF",
+      "hl_text":     "#0A0A0A",
+      "bg":          "#0A0A0A",
+      "fg":          "#FFFFFF",
+      "fonte_primaria": "DM Serif Display",
+      "fonte_weights": "400",
+      "vibe": "luxo / noir / autoridade"
+    }
+
+  },
+
+  "_como_criar_seu_proprio_tema": {
+    "passo_1": "Pegue qualquer preset acima como base e copie o objeto inteiro",
+    "passo_2": "Adicione na seção 'temas_personalizados' do brand-config.json com um nome novo",
+    "passo_3": "Mude tema_ativo no brand-config pro nome do seu novo tema",
+    "passo_4": "Próxima geração já vai usar o tema novo automaticamente",
+    "regras_de_combinacao": [
+      "Se hl_color for claro (amarelo, lima, ciano), use hl_text PRETO (#0A0A0A)",
+      "Se hl_color for escuro/saturado (vermelho, rosa, laranja), use hl_text BRANCO (#FFFFFF)",
+      "Fonte primária PRECISA estar disponível no Google Fonts",
+      "Pra contraste forte, mantenha bg claro + fg escuro (ou inverta como noir_premium)"
+    ]
+  },
+
+  "_fontes_recomendadas": {
+    "_comment": "Todas grátis no Google Fonts, peso 800-900 disponível pra título bold gigante",
+    "lista": [
+      { "nome": "Inter",                "vibe": "neutro / safe / SaaS clássico" },
+      { "nome": "Manrope",              "vibe": "moderno / tech / arredondado" },
+      { "nome": "Sora",                 "vibe": "techie / premium / discreto" },
+      { "nome": "Plus Jakarta Sans",    "vibe": "amigável / startup / atual" },
+      { "nome": "DM Sans",              "vibe": "editorial / clean / fashion" },
+      { "nome": "Space Grotesk",        "vibe": "futurista / SaaS / B2B" },
+      { "nome": "Bricolage Grotesque",  "vibe": "expressivo / impacto / display" },
+      { "nome": "Geist",                "vibe": "tech / Vercel / minimalista" },
+      { "nome": "DM Serif Display",     "vibe": "editorial / serif / luxo" },
+      { "nome": "Recoleta",             "vibe": "premium PAGA / serif elegante" }
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Preview — Trader Dark com Branding</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0A0A; --fg: #FFFFFF; --pos: #00E676; --neg: #FF3D3D;
+    --note: #FFD600; --muted: #777777; --accent: #00E676;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #1a1a1a; padding: 40px; font-family: 'Inter', sans-serif; }
+  .preview-grid { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+  .slide-wrap { background: white; padding: 12px; border-radius: 8px; }
+  .slide-wrap .label { color: #333; font-size: 13px; font-weight: 600; margin-bottom: 8px; padding: 0 4px; }
+
+  .slide {
+    width: 540px; height: 540px;
+    background: var(--bg); color: var(--fg);
+    padding: 44px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    position: relative; overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* BRAND BAR — destaque do upgrade */
+  .brand-bar { display: flex; align-items: center; gap: 10px; }
+  .brand-photo {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #00E676, #1d9bf0);
+    border: 2px solid var(--accent);
+    flex-shrink: 0;
+  }
+  .brand-text { display: flex; flex-direction: column; gap: 1px; }
+  .brand-handle { font-size: 14px; font-weight: 700; line-height: 1.1; }
+  .brand-subtitle { font-size: 9px; opacity: 0.6; line-height: 1.1; }
+  .brand-logo {
+    margin-left: auto;
+    height: 28px; width: 28px;
+    background: linear-gradient(135deg, #00E676, #00B85C);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    color: black; font-weight: 900; font-size: 13px; font-family: 'Caveat', cursive;
+  }
+
+  .body { flex: 1; display: flex; flex-direction: column; justify-content: center; margin: 16px 0; }
+  .title { font-size: 38px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+  .pos { color: var(--pos); }
+  .neg { color: var(--neg); }
+  .note { color: var(--note); }
+  .step-num { color: var(--pos); font-weight: 800; margin-right: 8px; }
+  .annotation { margin-top: 12px; color: var(--note); font-size: 13px; font-weight: 500; line-height: 1.4; max-width: 360px; }
+  .chart { margin-top: 16px; border: 1px solid #1f1f1f; border-radius: 8px; flex: 1; background: #050505; position: relative; min-height: 100px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; overflow: hidden; }
+
+  .candles { display: flex; align-items: end; gap: 4px; height: 70%; padding: 16px; }
+  .candle { width: 7px; }
+  .candle.green { background: var(--pos); }
+  .candle.red { background: var(--neg); }
+  .marker { position: absolute; font-weight: 700; padding: 3px 7px; border-radius: 3px; font-size: 10px; }
+  .marker.buy { background: var(--pos); color: #000; }
+  .marker.stop { background: var(--neg); color: #fff; }
+
+  .footer { display: flex; justify-content: space-between; align-items: flex-end; color: var(--muted); font-size: 9px; margin-top: 6px; }
+  .swipe { font-family: 'Caveat', cursive; font-size: 14px; color: var(--muted); }
+
+  .slide.cta .body { justify-content: center; align-items: center; text-align: center; }
+  .slide.cta .title { font-size: 42px; text-align: center; max-width: 440px; }
+</style>
+</head>
+<body>
+
+<h1 style="color: white; text-align: center; margin-bottom: 16px; font-weight: 700;">
+  Preview com Branding completo
+</h1>
+<p style="color: #aaa; text-align: center; margin-bottom: 32px; font-size: 14px;">
+  Foto + @ + subtítulo + logo aparecem em <strong style="color: #00E676;">TODOS os slides</strong>.<br>
+  Tudo vem do brand-config.json — você muda em 1 lugar, atualiza em todos.
+</p>
+
+<div class="preview-grid">
+
+  <!-- SLIDE 1 — CAPA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 1 — Capa (com branding)</div>
+    <div class="slide">
+      <div class="brand-bar">
+        <div class="brand-photo"></div>
+        <div class="brand-text">
+          <span class="brand-handle">@azevedotrader</span>
+          <span class="brand-subtitle">Trader | Mentor | SmartMoneyFlix</span>
+        </div>
+        <div class="brand-logo">A</div>
+      </div>
+      <div class="body">
+        <h1 class="title">Como usar o <span class="pos">STOP LOSS</span> para lucrar no mercado<span class="pos">.</span></h1>
+        <div class="chart" style="margin-top: 14px;">
+          <div class="candles">
+            <div class="candle green" style="height: 30%;"></div>
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 50%;"></div>
+            <div class="candle red" style="height: 60%;"></div>
+            <div class="candle green" style="height: 70%;"></div>
+            <div class="candle green" style="height: 90%;"></div>
+            <div class="candle red" style="height: 55%;"></div>
+            <div class="candle green" style="height: 75%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+          <span class="marker buy" style="bottom: 30%; left: 35%;">Compra</span>
+          <span class="marker stop" style="bottom: 12%; left: 35%;">Stop Loss</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 — TÉCNICA 1 -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 2 — Técnica 1</div>
+    <div class="slide">
+      <div class="brand-bar">
+        <div class="brand-photo"></div>
+        <div class="brand-text">
+          <span class="brand-handle">@azevedotrader</span>
+          <span class="brand-subtitle">Trader | Mentor | SmartMoneyFlix</span>
+        </div>
+        <div class="brand-logo">A</div>
+      </div>
+      <div class="body">
+        <h1 class="title"><span class="step-num">1.</span>Aproveite uma alta ao mover o stop em <span class="note">fundos ascendentes</span><span class="pos">.</span></h1>
+        <p class="annotation">Conforme o preço formar fundos mais altos, posicione o stop abaixo deles surfando movimentos maiores</p>
+        <div class="chart">
+          <div class="candles">
+            <div class="candle red" style="height: 30%;"></div>
+            <div class="candle green" style="height: 35%;"></div>
+            <div class="candle green" style="height: 45%;"></div>
+            <div class="candle red" style="height: 40%;"></div>
+            <div class="candle green" style="height: 55%;"></div>
+            <div class="candle green" style="height: 65%;"></div>
+            <div class="candle red" style="height: 60%;"></div>
+            <div class="candle green" style="height: 80%;"></div>
+            <div class="candle green" style="height: 95%;"></div>
+          </div>
+          <span class="marker buy" style="bottom: 22%; left: 12%;">Compra</span>
+          <span class="marker stop" style="bottom: 8%; left: 12%; font-size: 8px;">Stop 01</span>
+          <span class="marker stop" style="bottom: 32%; left: 42%; font-size: 8px;">Stop 02</span>
+          <span class="marker stop" style="bottom: 50%; left: 75%; font-size: 8px;">Stop 03</span>
+        </div>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+        <span class="swipe">arrasta →</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — CTA -->
+  <div class="slide-wrap">
+    <div class="label">SLIDE 3 — CTA (branding mantém)</div>
+    <div class="slide cta">
+      <div class="brand-bar">
+        <div class="brand-photo"></div>
+        <div class="brand-text">
+          <span class="brand-handle">@azevedotrader</span>
+          <span class="brand-subtitle">Trader | Mentor | SmartMoneyFlix</span>
+        </div>
+        <div class="brand-logo">A</div>
+      </div>
+      <div class="body">
+        <h1 class="title">Já <span class="pos">salva</span> e <span class="pos">compartilha</span> esse post com outros traders<span class="pos">!</span></h1>
+      </div>
+      <div class="footer">
+        <span>@azevedotrader</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div style="background: #2a2a2a; color: white; padding: 24px; max-width: 800px; margin: 40px auto 0; border-radius: 12px; font-size: 14px;">
+  <h3 style="color: #00E676; margin-bottom: 12px;">O que mudou nesta versão:</h3>
+  <ul style="margin-left: 20px; line-height: 1.8;">
+    <li>✓ <strong>Foto de perfil</strong> com borda verde (cor da sua marca)</li>
+    <li>✓ <strong>Handle @azevedotrader</strong> em destaque com peso 700</li>
+    <li>✓ <strong>Subtítulo</strong> "Trader | Mentor | SmartMoneyFlix" — posicionamento claro</li>
+    <li>✓ <strong>Logo da marca</strong> no canto superior direito (placeholder "A" — você troca por seu logo real)</li>
+    <li>✓ Tudo aparece em TODOS os slides — capa, conteúdo, CTA</li>
+    <li>✓ Configuração centralizada em <code>config/brand-config.json</code></li>
+  </ul>
+
+  <p style="margin-top: 16px; padding-top: 16px; border-top: 1px solid #444;">
+    <strong style="color: #FFD600;">Pra usar de verdade:</strong> edite o <code>brand-config.json</code> com seu @ real, URL da sua foto de perfil e URL do seu logo. Os 4 templates leem desse arquivo automaticamente.
+  </p>
+</div>
+
+</body>
+</html>

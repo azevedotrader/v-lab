@@ -1,0 +1,112 @@
+{
+  "name": "Trend Scanner — Coleta semanal de tendências dos competidores",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            { "field": "cronExpression", "expression": "0 7 * * 1" }
+          ]
+        }
+      },
+      "name": "Trigger semanal (segunda 07:00)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300],
+      "notes": "Roda 2h antes do Idea Generator (que roda 09:00) pra dar tempo dos dados estarem prontos"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/brand-config.json"
+      },
+      "name": "Carregar brand-config",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Extrair lista de competidores do brand config\nconst config = JSON.parse($input.first().json.data);\nconst competidores = config.competidores_para_monitorar || [];\n\nreturn competidores.map(handle => ({\n  json: { handle, scrape_url: `https://www.instagram.com/${handle}/` }\n}));"
+      },
+      "name": "Listar competidores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/acts/apify~instagram-profile-scraper/run-sync-get-dataset-items",
+        "method": "POST",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "token", "value": "REPLACE_APIFY_TOKEN" }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            { "name": "username", "value": "={{ [$json.handle] }}" },
+            { "name": "resultsLimit", "value": 12 }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Apify — scrape perfil",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [940, 300],
+      "notes": "Apify Instagram Profile Scraper — ~US$ 49/mês ilimitado.\nALTERNATIVA GRÁTIS: substitua este nó por um Form Trigger onde você cola manualmente os dados de cada competidor 1x/semana."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalizar dados scrapeados em formato comum\nconst items = $input.all();\nconst posts = [];\n\nfor (const item of items) {\n  const data = item.json;\n  const handle = data.username;\n  const mediaPosts = data.latestPosts || data.posts || [];\n  const mediaLikes = mediaPosts.reduce((sum, p) => sum + (p.likesCount || 0), 0) / Math.max(mediaPosts.length, 1);\n\n  for (const p of mediaPosts) {\n    if (p.type !== 'Image' && p.type !== 'Sidecar') continue; // só posts/carrosséis\n    posts.push({\n      handle,\n      url: p.url,\n      data: p.timestamp,\n      tipo: p.type === 'Sidecar' ? 'carrossel' : 'imagem',\n      n_slides: p.images?.length || 1,\n      hook_capa: (p.caption || '').split('\\n')[0].slice(0, 200),\n      caption_resumo: (p.caption || '').slice(0, 500),\n      engajamento: { likes: p.likesCount, comments: p.commentsCount },\n      media_likes_perfil: Math.round(mediaLikes)\n    });\n  }\n}\n\nreturn { json: { competidores: items.map(i => ({ handle: i.json.username, posts_recentes: posts.filter(p => p.handle === i.json.username) })) } };"
+      },
+      "name": "Normalizar dados",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1180, 300]
+    },
+    {
+      "parameters": {
+        "modelId": { "__rl": true, "value": "gpt-4o-mini", "mode": "list" },
+        "messages": {
+          "values": [
+            { "role": "system", "content": "=COLE_AQUI_O_CONTEUDO_DE_trend-scanner-prompt.md" },
+            { "role": "user", "content": "={{ JSON.stringify($json) }}" }
+          ]
+        },
+        "jsonOutput": true,
+        "options": { "temperature": 0.5, "maxTokens": 4000 }
+      },
+      "name": "IA — analisar tendências",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [1420, 300],
+      "credentials": {
+        "openAiApi": { "id": "REPLACE_ME", "name": "OpenAI API" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/data/carousel-generator/data/trends-cache.json",
+        "options": {}
+      },
+      "name": "Salvar trends cache",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1660, 300],
+      "notes": "Sobrescreve o cache. Idea Generator lê deste arquivo na próxima execução."
+    }
+  ],
+  "connections": {
+    "Trigger semanal (segunda 07:00)": { "main": [[{ "node": "Carregar brand-config", "type": "main", "index": 0 }]] },
+    "Carregar brand-config":            { "main": [[{ "node": "Listar competidores", "type": "main", "index": 0 }]] },
+    "Listar competidores":              { "main": [[{ "node": "Apify — scrape perfil", "type": "main", "index": 0 }]] },
+    "Apify — scrape perfil":            { "main": [[{ "node": "Normalizar dados", "type": "main", "index": 0 }]] },
+    "Normalizar dados":                 { "main": [[{ "node": "IA — analisar tendências", "type": "main", "index": 0 }]] },
+    "IA — analisar tendências":         { "main": [[{ "node": "Salvar trends cache", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

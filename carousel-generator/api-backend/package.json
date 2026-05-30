@@ -1,0 +1,9 @@
+{
+  "name": "vlab-ai-backend",
+  "version": "1.0.0",
+  "description": "Backend serverless para IA de sugestões VLAB",
+  "main": "api/gerar-sugestao.js",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0"
+  }
+}

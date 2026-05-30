@@ -1,0 +1,206 @@
+{
+  "_doc": "Memória persistente da voz e preferências do criador. Lido pelos geradores antes de cada chamada da IA. Atualizado automaticamente pelo voice-feedback-workflow ou manualmente. Quando passar de ~300 linhas, rode o consolidate workflow pra resumir e desduplicar.",
+
+  "ultima_atualizacao": "2026-04-28",
+  "versao": 1,
+
+  "criador": {
+    "handle": "azvdou",
+    "nome": "Lucas Azevedo",
+    "biografia_curta": "Trader Profissional · Especialista em Smart Money · 9 anos de mercado · +6 mil alunos formados · ensina manipulação institucional"
+  },
+
+  "estrategia_dominante": {
+    "modo_padrao": "HYBRID",
+    "_doc": "Lucas pediu MESCLAR emocional + técnico autoridade nos mesmos carrosséis. Cada post vira combo: hook emocional UNIVERSAL (alcance), desenvolvimento com mecanismo técnico nomeado (autoridade), payoff emocional memorável (share-worthy), CTA com entrega específica (conversão). Não é 70/20/10 entre modos — é 100% mesclado em cada carrossel.",
+
+    "post_referencia_principal": {
+      "criador": "@daniel.traders",
+      "exemplo_viralizado": "DAY TRADE É A PROFISSÃO MAIS SOLITÁRIA QUE EXISTE",
+      "metricas": "2.300 curtidas + 213 comentários + 130 compartilhamentos",
+      "estrutura": "6 slides curtos manifesto-style + caption GIGANTE (storytelling completo) + último slide com 'Leiam a legenda PEGA A VISÃO!' em highlight amarelo",
+      "mecanismos_que_o_fazem_viralizar": [
+        "Hook emocional UNIVERSAL (qualquer trader sente solidão, não precisa entender SMC)",
+        "Slides funcionam como manifesto/quote — frases curtas com peso",
+        "Caption longa funciona como 'aprofundamento' (engajamento de leitura = sinal pro algoritmo)",
+        "CTA final NÃO pede comentário direto — pede pra ler a legenda (reverse psychology + retenção)",
+        "Polariza: trader que sente solidão concorda em massa, trader que nega comenta discordando = viral nos 2 lados"
+      ]
+    },
+
+    "como_mesclar_em_cada_carrossel": {
+      "slide_1_capa": "EMOCIONAL UNIVERSAL — hook que toca dor identificável (anyone reads, mesmo iniciante). Sem termo técnico aqui.",
+      "slide_2_contexto": "EMOCIONAL → começa a virar PESSOAL — descreve a dor específica do trader, ainda sem jargão pesado",
+      "slides_meio": "MESCLA — cada slide combina (1) sensação/dor emocional + (2) mecanismo TÉCNICO específico que explica essa dor + (3) consequência real. Aqui entram os termos do nicho.",
+      "slide_sintese": "EMOCIONAL com âncora técnica — frase memorável + conceito-chave aprendido",
+      "slide_cta": "EMOCIONAL ressonância + ENTREGA TANGÍVEL nomeada — pede leitura da legenda E oferece lead magnet específico"
+    },
+
+    "proporcao_dentro_do_carrossel": {
+      "emocional": "60% — abre, contextualiza, fecha",
+      "tecnico": "40% — sustenta os insights do meio, ancora autoridade"
+    },
+
+    "balanceamento_de_temas_na_semana": {
+      "_doc": "Distribuição de TEMAS, não de modos. Modo é sempre HYBRID.",
+      "manifestos_universais": "30% — temas que qualquer pessoa do nicho identifica (solidão, drawdown, paciência)",
+      "metodologia_ensinada": "40% — temas que ensinam algo específico do método Smart Money",
+      "newsjacking_e_atualidade": "15% — reações a movimentos de mercado/noticias",
+      "storytelling_pessoal": "15% — momentos da jornada de 9 anos, casos reais"
+    }
+  },
+
+  "tom_de_voz": {
+    "vibe_geral_VIRAL": "Provocativo, emocional, direto. Frases curtas com peso de manifesto. Toca dor identificável. Polariza. Não tem medo de afirmação forte. Estilo @daniel.traders > estilo guru de marketing.",
+    "vibe_geral_TECNICO": "Técnico mas acessível. Direto. Sem jargão desnecessário. Autoridade que vem da experiência (9 anos de mercado), não de pose. Use APENAS quando objetivo='autoridade' explícito.",
+
+    "frases_que_soam_ele_VIRAL": [
+      "Day trade é a profissão mais solitária que existe.",
+      "Trader que opera com stop óbvio é apostador.",
+      "Não existe divisão de fardo no trade.",
+      "Cada decisão é sozinho. Cada erro é sozinho. Cada acerto também.",
+      "Trader não é eliminado por perder. É eliminado por não aprender com o erro.",
+      "Quanto MENOS eu opero, mais eu lucro.",
+      "Você não perde dinheiro. Você ENTREGA pro institucional.",
+      "Não romantize o desgaste. Romantize a disposição."
+    ],
+    "frases_que_soam_ele_TECNICO": [
+      "Smart money sabe EXATAMENTE onde estão essas ordens",
+      "Em 9 anos operando isso, vi esse padrão se repetir centenas de vezes",
+      "Não opere o nível. Opere a reação à liquidez."
+    ],
+
+    "frases_que_NAO_soam_ele": [
+      "Bem-vindos!",
+      "Espero que estejam bem",
+      "Hoje vou compartilhar com vocês",
+      "Seja autêntico",
+      "Tenha disciplina",
+      "Confie no processo",
+      "Vamos juntos nessa jornada"
+    ],
+
+    "estilo_de_fala": "Frases curtas com ponto final ao invés de vírgula. Direto ao ponto. Usa 'você' (não 'vocês'). Evita sinais de exclamação em excesso — máximo 1 por slide."
+  },
+
+  "termos_tecnicos": {
+    "preferidos_e_validados": [
+      "smart money",
+      "liquidez (de stops, institucional)",
+      "stop hunt",
+      "fakeout / falso rompimento",
+      "vela de absorção",
+      "volume crescente",
+      "manipulação institucional",
+      "zona de liquidez",
+      "ICT (Inner Circle Trader)",
+      "FVG (Fair Value Gap)",
+      "order block",
+      "mini índice",
+      "Forex",
+      "B3"
+    ],
+
+    "termos_a_evitar": [
+      "padrão" (preferir mecanismo nomeado),
+      "tendência" (genérico — usar 'estrutura de mercado' ou similar),
+      "sinal" (impreciso — usar 'gatilho de entrada' ou 'confirmação')
+    ],
+
+    "ainda_a_validar_com_lucas": [
+      "delta de volume",
+      "wyckoff",
+      "elliott waves",
+      "harmônicos"
+    ]
+  },
+
+  "estruturas_que_funcionaram": [
+    {
+      "data_aprovacao": "2026-04-28",
+      "tipo": "negacao_de_autoridade",
+      "exemplo": "Suporte e Resistência clássico falha em 70% dos trades",
+      "por_que_funciona": "Quebra senso comum + número específico não-redondo + abre pra ensinar o conceito que o trader 'avançado' usa",
+      "metricas_pos_publicacao": "TBD"
+    },
+    {
+      "data_aprovacao": "2026-04-28",
+      "tipo": "calculadora_concreta",
+      "exemplo": "TRADE 1 (vermelho) entrada no nível = stop / TRADE 2 (verde) espera fakeout = lucro de 250 pontos",
+      "por_que_funciona": "Comparativo visual com cenário concreto. Trader vê o ganho em pontos."
+    }
+  ],
+
+  "ctas_que_funcionaram": [
+    {
+      "data_aprovacao": "2026-04-28",
+      "trigger": "SMARTMONEY",
+      "promessa": "Checklist de 7 passos pra ler liquidez (o mesmo que entrego pros +6 mil alunos da SmartMoneyFlix)",
+      "tipo": "dm_trigger_com_prova_social",
+      "nota": "Validado como template de CTA forte. Combina entrega tangível + nome específico + prova social."
+    }
+  ],
+
+  "produtos_e_lead_magnets": {
+    "smartmoneyflix": {
+      "tipo": "curso_principal_SMC_ICT",
+      "promessa": "Domine SMC/ICT em 12 semanas com método validado",
+      "lead_magnets_sugeridos": [
+        "Checklist de 7 sinais de manipulação",
+        "PDF: 12 padrões de stop hunt no mini índice",
+        "Planilha de gestão de risco pro day trader"
+      ]
+    },
+    "mentoria_11": { "tipo": "comprehensive_training" },
+    "comunidade": { "tipo": "live_trading_tiered" },
+    "mentoria_individual": { "tipo": "high_ticket_1on1" }
+  },
+
+  "preferencias_visuais": {
+    "arquetipo_padrao_para_tecnico": "trader_dark",
+    "arquetipo_padrao_para_lista_educativa": "minimalist (clean estilo Renato Duran)",
+    "arquetipo_padrao_para_paradoxo_curto": "twitter_quote",
+    "arquetipo_padrao_para_lancamento": "editorial",
+    "tema_minimalist_ativo": "amarelo_classico",
+    "branding_visivel": "minimalista (foto + @azvdou + selo verificado, sem logo extra)"
+  },
+
+  "ajustes_aprendidos": [
+    {
+      "data": "2026-04-28",
+      "ajuste": "Hooks NÃO podem usar conteúdo genérico tipo 'mostre seus erros e acertos'. Toda afirmação precisa de mecanismo nomeado ou número específico.",
+      "razao": "Feedback inicial — chat critique apontou que o output sem isso parece carrossel de marketing genérico, não trader sério."
+    },
+    {
+      "data": "2026-04-28",
+      "ajuste": "CTAs devem oferecer entrega TANGÍVEL + NOMEADA + conectada ao tema. 'Checklist de 7 passos' é melhor que 'mais conteúdo'.",
+      "razao": "Aumenta valor percebido e conversão DM."
+    },
+    {
+      "data": "2026-04-28",
+      "ajuste": "Inserir pelo menos 3 dos 7 sinais de autoridade em cada carrossel: número não-redondo, termo técnico do nicho, referência a tempo/experiência pessoal, contraste com senso comum, exemplo concreto, métrica de aluno, mecanismo nomeado.",
+      "razao": "Diferencia conteúdo de Lucas (especialista 9 anos) de qualquer guru genérico de Instagram."
+    }
+  ],
+
+  "competidores_referencia": [
+    {
+      "handle": "guilhermecardosox",
+      "o_que_aprender": "estética Trader Dark + uso de gráficos REAIS de candlestick + paleta semântica verde/vermelho/amarelo"
+    },
+    {
+      "handle": "danielcarraretto",
+      "o_que_aprender": "Twitter Quote single-slide com paradoxo cognitivo — viralizou 14k likes com 1 imagem só"
+    },
+    {
+      "handle": "renatoduran07",
+      "o_que_aprender": "Minimalist Clean + pílula amarela + tipografia gigante"
+    }
+  ],
+
+  "metricas_pos_publicacao": {
+    "_status": "ainda não plugado — quando integrar Meta Insights API, métricas reais entram aqui",
+    "carrosseis_postados": [],
+    "reels_postados": []
+  }
+}

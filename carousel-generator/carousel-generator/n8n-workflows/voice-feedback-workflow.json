@@ -1,0 +1,105 @@
+{
+  "name": "Voice Feedback — IA aprende com cada ajuste seu",
+  "_doc": "Recebe feedback em texto livre, extrai aprendizados estruturados, atualiza voice-memory.json. A próxima geração de qualquer conteúdo (carrossel/reel) já vai usar esses learnings.",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "voice-feedback",
+        "responseMode": "lastNode"
+      },
+      "name": "Webhook (POST /voice-feedback)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validação\nconst body = $input.first().json.body || $input.first().json;\nif (!body.feedback_em_texto || body.feedback_em_texto.length < 5) {\n  throw new Error('Campo feedback_em_texto é obrigatório (min 5 chars)');\n}\nreturn { json: { feedback_em_texto: body.feedback_em_texto } };"
+      },
+      "name": "Validar feedback",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/carousel-generator/config/voice-memory.json"
+      },
+      "name": "Carregar voice-memory atual",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const memory = JSON.parse($input.first().json.data);\nconst feedback = $('Validar feedback').first().json.feedback_em_texto;\n\nreturn {\n  json: {\n    payload_pra_ia: {\n      feedback_em_texto: feedback,\n      voice_memory_atual: memory\n    },\n    memory_original: memory\n  }\n};"
+      },
+      "name": "Montar payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [900, 300]
+    },
+    {
+      "parameters": {
+        "modelId": { "__rl": true, "value": "gpt-4o-mini", "mode": "list" },
+        "messages": {
+          "values": [
+            { "role": "system", "content": "=COLE_AQUI_O_CONTEUDO_DE_voice-feedback-prompt.md" },
+            { "role": "user", "content": "={{ JSON.stringify($json.payload_pra_ia) }}" }
+          ]
+        },
+        "jsonOutput": true,
+        "options": { "temperature": 0.3, "maxTokens": 2000 }
+      },
+      "name": "IA — extrair learnings",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.6,
+      "position": [1120, 300],
+      "credentials": {
+        "openAiApi": { "id": "REPLACE_ME", "name": "OpenAI API" }
+      },
+      "notes": "Temperature 0.3 — queremos consistência na extração, não criatividade"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// Aplicar patches no voice-memory.json\n// ============================================\nconst response = $input.first().json;\nconst content = response.message?.content || response.choices?.[0]?.message?.content || response;\nconst patchData = typeof content === 'string' ? JSON.parse(content) : content;\n\nconst memory = $('Montar payload').first().json.memory_original;\n\nconst today = new Date().toISOString().split('T')[0];\n\n// Helper: navegar caminho tipo 'a.b.c[0].d'\nfunction setByPath(obj, path, value) {\n  const parts = path.split(/\\.|\\[(\\d+)\\]/).filter(Boolean);\n  let cur = obj;\n  for (let i = 0; i < parts.length - 1; i++) {\n    const key = parts[i];\n    const idx = parseInt(parts[i+1]);\n    if (!isNaN(idx)) continue;\n    if (cur[key] === undefined) cur[key] = isNaN(parseInt(parts[i+1])) ? {} : [];\n    cur = cur[key];\n  }\n  cur[parts[parts.length - 1]] = value;\n}\nfunction getByPath(obj, path) {\n  const parts = path.split(/\\.|\\[(\\d+)\\]/).filter(Boolean);\n  let cur = obj;\n  for (const p of parts) {\n    if (cur === undefined) return undefined;\n    cur = cur[isNaN(parseInt(p)) ? p : parseInt(p)];\n  }\n  return cur;\n}\n\n// Aplicar cada patch\nfor (const patch of (patchData.patches || [])) {\n  const target = getByPath(memory, patch.caminho);\n\n  if (patch.operacao === 'adicionar') {\n    if (!Array.isArray(target)) {\n      setByPath(memory, patch.caminho, []);\n    }\n    const arr = getByPath(memory, patch.caminho);\n    const newValues = (patch.valores || []).map(v => {\n      if (typeof v === 'object' && v !== null && v.data === '{{TODAY}}') {\n        return { ...v, data: today };\n      }\n      return v;\n    });\n    arr.push(...newValues);\n  }\n  else if (patch.operacao === 'atualizar') {\n    setByPath(memory, patch.caminho, patch.valor_novo);\n  }\n  else if (patch.operacao === 'remover') {\n    if (Array.isArray(target)) {\n      const newArr = target.filter(item => !(patch.valores || []).includes(item));\n      setByPath(memory, patch.caminho, newArr);\n    }\n  }\n  else if (patch.operacao === 'criar_secao') {\n    setByPath(memory, patch.caminho, patch.valor_novo || {});\n  }\n}\n\n// Atualiza meta\nmemory.ultima_atualizacao = today;\nmemory.versao = (memory.versao || 0) + 1;\n\nreturn { json: { memory, resumo: patchData.resumo_para_humano, n_patches: (patchData.patches || []).length } };"
+      },
+      "name": "Aplicar patches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1340, 300]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "/data/carousel-generator/config/voice-memory.json",
+        "dataPropertyName": "memory_string",
+        "options": {}
+      },
+      "name": "Salvar voice-memory atualizado",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [1560, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    sucesso: true,\n    patches_aplicados: $('Aplicar patches').first().json.n_patches,\n    nova_versao: $('Aplicar patches').first().json.memory.versao,\n    resumo: $('Aplicar patches').first().json.resumo,\n    proxima_geracao_ja_vai_usar: true\n  }\n}];"
+      },
+      "name": "Resposta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1780, 300]
+    }
+  ],
+  "connections": {
+    "Webhook (POST /voice-feedback)": { "main": [[{ "node": "Validar feedback", "type": "main", "index": 0 }]] },
+    "Validar feedback":               { "main": [[{ "node": "Carregar voice-memory atual", "type": "main", "index": 0 }]] },
+    "Carregar voice-memory atual":    { "main": [[{ "node": "Montar payload", "type": "main", "index": 0 }]] },
+    "Montar payload":                 { "main": [[{ "node": "IA — extrair learnings", "type": "main", "index": 0 }]] },
+    "IA — extrair learnings":         { "main": [[{ "node": "Aplicar patches", "type": "main", "index": 0 }]] },
+    "Aplicar patches":                { "main": [[{ "node": "Salvar voice-memory atualizado", "type": "main", "index": 0 }]] },
+    "Salvar voice-memory atualizado": { "main": [[{ "node": "Resposta", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

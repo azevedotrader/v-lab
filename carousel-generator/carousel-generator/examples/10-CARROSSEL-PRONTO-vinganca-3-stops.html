@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Carrossel pronto pra postar — Vingança 3 stops · @azvdou</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #f5f5f5; font-family: 'Inter', sans-serif; padding: 32px 16px; color: #1a1a1a; line-height: 1.5; }
+
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  /* ============== HEADER ============== */
+  .header {
+    background: #0a0a0a; color: white;
+    border-radius: 16px; padding: 28px 32px;
+    margin-bottom: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .header .sub { color: #999; font-size: 13px; }
+  .header .actions { display: flex; gap: 12px; }
+  .btn {
+    padding: 10px 20px; border-radius: 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: #FFE94A; color: #0a0a0a; }
+  .btn-secondary { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
+
+  /* ============== TEMA INFO ============== */
+  .tema-bar {
+    background: white; border-radius: 12px; padding: 20px 28px;
+    margin-bottom: 28px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .tema-info .label { font-size: 11px; text-transform: uppercase; color: #888; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .tema-info .titulo { font-size: 17px; font-weight: 700; color: #0a0a0a; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag { padding: 5px 12px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .tag.purple { background: #f0ecff; color: #5d3df5; }
+  .tag.blue   { background: #e6f1fb; color: #0c447c; }
+  .tag.green  { background: #eaf3de; color: #3b6d11; }
+
+  /* ============== GRID DOS SLIDES ============== */
+  .slides-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  .slide-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+    overflow: hidden;
+  }
+
+  /* Header tipo Instagram */
+  .ig-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #efefef;
+  }
+  .ig-photo {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, #a8c0d6 0%, #6b87a8 50%, #2a3a4d 100%);
+    flex-shrink: 0;
+    display: flex; align-items: end; justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .ig-photo::before {
+    content: '';
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #d4b896;
+    position: absolute;
+    top: 7px;
+  }
+  .ig-photo::after {
+    content: '';
+    width: 24px; height: 14px; border-radius: 50% 50% 0 0;
+    background: #1a1a1a;
+    position: absolute;
+    bottom: 0;
+  }
+  .ig-handle {
+    font-size: 13px; font-weight: 700; color: #0a0a0a;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .verified-badge {
+    display: inline-block; width: 13px; height: 13px;
+    background: #1D9BF0;
+    -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+    mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>') no-repeat center/contain;
+  }
+  .slide-num-badge {
+    margin-left: auto;
+    font-size: 10px; font-weight: 700; color: #888;
+    background: #f5f5f5;
+    padding: 3px 8px; border-radius: 10px;
+  }
+
+  /* O slide propriamente dito */
+  .slide-content {
+    aspect-ratio: 4 / 5;
+    background: white;
+    padding: 24px 26px;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+
+  /* Brand interna do slide */
+  .slide-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .slide-brand .small-photo {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: linear-gradient(135deg, #a8c0d6 0%, #6b87a8 50%, #2a3a4d 100%);
+    flex-shrink: 0; position: relative; overflow: hidden;
+  }
+  .slide-brand .small-photo::before {
+    content: ''; width: 11px; height: 11px; border-radius: 50%;
+    background: #d4b896; position: absolute; top: 5px; left: 50%; transform: translateX(-50%);
+  }
+  .slide-brand .small-photo::after {
+    content: ''; width: 18px; height: 11px; border-radius: 50% 50% 0 0;
+    background: #1a1a1a; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  }
+  .slide-brand .name { font-size: 10px; font-weight: 700; color: #0a0a0a; line-height: 1.1; }
+  .slide-brand .at {
+    font-size: 9px; color: #888; line-height: 1.1; margin-top: 1px;
+    display: flex; align-items: center; gap: 3px;
+  }
+  .slide-brand .verified-badge { width: 9px; height: 9px; }
+
+  .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+  .titulo {
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #0a0a0a;
+    white-space: pre-wrap;
+  }
+  .titulo.size-xl { font-size: 30px; }
+  .titulo.size-lg { font-size: 26px; }
+  .titulo.size-md { font-size: 22px; }
+  .titulo.size-sm { font-size: 17px; }
+  .titulo.size-xs { font-size: 14px; }
+
+  .titulo .red { color: #E63946; }
+  .titulo .green { color: #2CB67D; }
+
+  .titulo .hl {
+    background: #FFE94A;
+    color: #0a0a0a;
+    padding: 0 8px 4px 8px;
+    border-radius: 6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .subtitulo {
+    font-size: 11px;
+    color: #999;
+    margin-top: 12px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+  }
+
+  .slide-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 12px;
+    font-size: 9px; color: #aaa;
+  }
+
+  /* Botões IG */
+  .ig-actions {
+    padding: 10px 14px 4px;
+    display: flex; align-items: center; gap: 14px;
+    color: #555;
+    border-top: 1px solid #efefef;
+  }
+  .ig-actions svg { width: 22px; height: 22px; }
+  .ig-actions .bookmark { margin-left: auto; }
+
+  .dots {
+    display: flex; justify-content: center; gap: 4px; padding: 6px 0 12px;
+  }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: #ddd; }
+  .dot.active { background: #888; }
+
+  /* Card meta info */
+  .papel-card {
+    background: #fafafa;
+    padding: 10px 14px;
+    font-size: 11px;
+    color: #666;
+    border-top: 1px solid #efefef;
+  }
+  .papel-card .label-papel {
+    text-transform: uppercase; font-size: 9px; letter-spacing: 0.06em; color: #888; font-weight: 700;
+  }
+
+  /* ============== CAPTION SECTION ============== */
+  .caption-section {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  .caption-section h2 {
+    font-size: 16px; font-weight: 700; margin-bottom: 4px;
+  }
+  .caption-section .helper {
+    font-size: 12px; color: #888; margin-bottom: 16px;
+  }
+  .caption-box {
+    background: #fafafa;
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 13px; line-height: 1.65;
+    white-space: pre-wrap;
+    color: #0a0a0a;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .hashtags {
+    margin-top: 14px;
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .hashtag {
+    color: #1D9BF0; font-size: 12px; font-weight: 600;
+  }
+  .copy-btn {
+    margin-top: 12px;
+    padding: 10px 20px; background: #0a0a0a; color: white;
+    border: none; border-radius: 8px; font-size: 13px; font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ============== CTA INFO ============== */
+  .cta-trigger {
+    background: linear-gradient(135deg, #FFFBE6 0%, #FFF5C4 100%);
+    border: 2px solid #FFE94A;
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .cta-trigger .label-cta {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #8a6c00; font-weight: 700; margin-bottom: 8px;
+  }
+  .cta-trigger .word {
+    font-size: 36px; font-weight: 900; color: #0a0a0a; margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .cta-trigger p {
+    font-size: 13px; color: #5a4500;
+  }
+
+  /* ============== CHECKLIST ============== */
+  .checklist {
+    background: white;
+    border-radius: 14px;
+    padding: 24px 28px;
+  }
+  .checklist h2 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .check-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 0; font-size: 13px; color: #444;
+  }
+  .check-item .ok {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #2CB67D;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: white; font-size: 11px; font-weight: 900; flex-shrink: 0;
+  }
+
+  /* ============== FOOTER INSTRUCTIONS ============== */
+  .post-instructions {
+    background: white;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin-top: 24px;
+    border-left: 4px solid #FFE94A;
+  }
+  .post-instructions h2 { font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+  .post-instructions ol { margin-left: 20px; line-height: 1.8; font-size: 14px; }
+  .post-instructions ol li { margin-bottom: 8px; }
+  .post-instructions strong { color: #0a0a0a; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <h1>Carrossel pronto pra postar · @azvdou</h1>
+      <div class="sub">Modo HYBRID · Minimalist Clean · 6 slides · Tema: Vingança depois de 3 stops</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary">Gerar novo</button>
+      <button class="btn btn-primary">Exportar PNGs</button>
+    </div>
+  </div>
+
+  <!-- TEMA + STATUS -->
+  <div class="tema-bar">
+    <div class="tema-info">
+      <div class="label">Tema</div>
+      <div class="titulo">Por que tomar 3 stops seguidos te faz operar pior</div>
+    </div>
+    <div class="tags">
+      <span class="tag purple">HYBRID</span>
+      <span class="tag blue">engajar + autoridade</span>
+      <span class="tag green">8 sinais de autoridade ativados</span>
+    </div>
+  </div>
+
+  <!-- GRID DOS 6 SLIDES -->
+  <div class="slides-grid">
+
+    <!-- SLIDE 1 -->
+    <div class="slide-card">
+      <div class="ig-header">
+        <div class="ig-photo"></div>
+        <span class="ig-handle">azvdou <span class="verified-badge"></span></span>
+        <span class="slide-num-badge">1/6 · capa</span>
+      </div>
+      <div class="slide-content">
+        <div class="slide-brand">
+          <div class="small-photo"></div>
+          <div>
+            <div class="name">Lucas Azevedo</div>
+            <div class="at">@azvdou <span class="verified-badge"></span></div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <h2 class="titulo size-md">Depois do 3º stop seguido,
+você não opera mais.
+
+Você <span class="red">SE VINGA</span>.</h2>
+          <p class="subtitulo">(e é aí que a conta zera de verdade)</p>
+        </div>
+        <div class="slide-footer">
+          <span>@azvdou</span>
+          <span>arrasta →</span>
+        </div>
+      </div>
+      <div class="ig-actions">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20l-7.682-7.318a4.5 4.5 0 010-6.364z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg class="bookmark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="dots">
+        <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="papel-card">
+        <span class="label-papel">PAPEL</span> · Hook emocional 100% — pega o reach
+      </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide-card">
+      <div class="ig-header">
+        <div class="ig-photo"></div>
+        <span class="ig-handle">azvdou <span class="verified-badge"></span></span>
+        <span class="slide-num-badge">2/6 · contexto</span>
+      </div>
+      <div class="slide-content">
+        <div class="slide-brand">
+          <div class="small-photo"></div>
+          <div>
+            <div class="name">Lucas Azevedo</div>
+            <div class="at">@azvdou <span class="verified-badge"></span></div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <h2 class="titulo size-xs">Você tomou 3 stops.
+Conta sangrando.
+A próxima vela vai "recuperar tudo".
+
+Aí você:
+❌ Aumenta o lote
+❌ Tira o stop
+❌ Opera contra estrutura
+❌ Promete que esse trade decide
+
+📌 Esse trade nunca decide nada.
+     Esse trade <span class="red">quebra você</span>.</h2>
+        </div>
+        <div class="slide-footer">
+          <span>@azvdou</span>
+          <span>2/6</span>
+        </div>
+      </div>
+      <div class="ig-actions">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20l-7.682-7.318a4.5 4.5 0 010-6.364z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg class="bookmark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="dots">
+        <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="papel-card">
+        <span class="label-papel">PAPEL</span> · Lista de dores reconhecíveis
+      </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide-card">
+      <div class="ig-header">
+        <div class="ig-photo"></div>
+        <span class="ig-handle">azvdou <span class="verified-badge"></span></span>
+        <span class="slide-num-badge">3/6 · mecanismo</span>
+      </div>
+      <div class="slide-content">
+        <div class="slide-brand">
+          <div class="small-photo"></div>
+          <div>
+            <div class="name">Lucas Azevedo</div>
+            <div class="at">@azvdou <span class="verified-badge"></span></div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <h2 class="titulo size-sm">Tem nome técnico: <span class="red">TILT</span>.
+
+Mesmo conceito do pôquer profissional.
+
+Seu cérebro deixa de calcular probabilidade.
+Começa a calcular <span class="red">vingança</span>.
+
+E o mercado adora trader em modo vingança.
+É liquidez fácil pra ele.</h2>
+        </div>
+        <div class="slide-footer">
+          <span>@azvdou</span>
+          <span>3/6</span>
+        </div>
+      </div>
+      <div class="ig-actions">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20l-7.682-7.318a4.5 4.5 0 010-6.364z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg class="bookmark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="dots">
+        <span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="papel-card">
+        <span class="label-papel">PAPEL</span> · Termo técnico nomeado + consequência
+      </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide-card">
+      <div class="ig-header">
+        <div class="ig-photo"></div>
+        <span class="ig-handle">azvdou <span class="verified-badge"></span></span>
+        <span class="slide-num-badge">4/6 · solução</span>
+      </div>
+      <div class="slide-content">
+        <div class="slide-brand">
+          <div class="small-photo"></div>
+          <div>
+            <div class="name">Lucas Azevedo</div>
+            <div class="at">@azvdou <span class="verified-badge"></span></div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <h2 class="titulo size-sm">A regra não é "estude mais".
+Não é "tenha mais disciplina".
+
+A regra é matemática:
+
+🛑 Stop loss <span class="red">DIÁRIO</span>.
+🛑 3 stops seguidos = encerra o dia.
+
+Sem "um pra recuperar".
+Sem "só essa última".
+Cabeça fria amanhã.</h2>
+        </div>
+        <div class="slide-footer">
+          <span>@azvdou</span>
+          <span>4/6</span>
+        </div>
+      </div>
+      <div class="ig-actions">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20l-7.682-7.318a4.5 4.5 0 010-6.364z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg class="bookmark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="dots">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <div class="papel-card">
+        <span class="label-papel">PAPEL</span> · Solução prática + reframe
+      </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide-card">
+      <div class="ig-header">
+        <div class="ig-photo"></div>
+        <span class="ig-handle">azvdou <span class="verified-badge"></span></span>
+        <span class="slide-num-badge">5/6 · síntese</span>
+      </div>
+      <div class="slide-content">
+        <div class="slide-brand">
+          <div class="small-photo"></div>
+          <div>
+            <div class="name">Lucas Azevedo</div>
+            <div class="at">@azvdou <span class="verified-badge"></span></div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <h2 class="titulo size-md">O trade que te quebra
+
+não é o stop número 1, 2 ou 3.
+
+É o trade que você fez <span class="red">DEPOIS</span> deles.</h2>
+        </div>
+        <div class="slide-footer">
+          <span>@azvdou</span>
+          <span>5/6</span>
+        </div>
+      </div>
+      <div class="ig-actions">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20l-7.682-7.318a4.5 4.5 0 010-6.364z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg class="bookmark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="dots">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+      </div>
+      <div class="papel-card">
+        <span class="label-papel">PAPEL</span> · Síntese memorável (frase pra share)
+      </div>
+    </div>
+
+    <!-- SLIDE 6 - CTA -->
+    <div class="slide-card">
+      <div class="ig-header">
+        <div class="ig-photo"></div>
+        <span class="ig-handle">azvdou <span class="verified-badge"></span></span>
+        <span class="slide-num-badge">6/6 · CTA</span>
+      </div>
+      <div class="slide-content">
+        <div class="slide-brand">
+          <div class="small-photo"></div>
+          <div>
+            <div class="name">Lucas Azevedo</div>
+            <div class="at">@azvdou <span class="verified-badge"></span></div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <h2 class="titulo size-xs">Já tomou 3 stops hoje?
+
+<span class="red">Fecha a plataforma. Sério.</span>
+
+<span class="hl">Comenta DISCIPLINA</span> — mando o framework de 4 regras que uso há 9 anos pra blindar dia ruim.
+
+(antes lê a legenda 🔥)</h2>
+        </div>
+        <div class="slide-footer">
+          <span>@azvdou</span>
+        </div>
+      </div>
+      <div class="ig-actions">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M4.318 6.318a4.5 4.5 0 016.364 0L12 7.636l1.318-1.318a4.5 4.5 0 116.364 6.364L12 20l-7.682-7.318a4.5 4.5 0 010-6.364z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        <svg class="bookmark" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+      </div>
+      <div class="dots">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span>
+      </div>
+      <div class="papel-card">
+        <span class="label-papel">PAPEL</span> · Lead magnet + redirect pra legenda
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DM TRIGGER -->
+  <div class="cta-trigger">
+    <div class="label-cta">DM Trigger configurado</div>
+    <div class="word">DISCIPLINA</div>
+    <p>Configure seu CRM/N8N pra enviar o framework de 4 regras automaticamente quando alguém comentar essa palavra.</p>
+  </div>
+
+  <!-- CAPTION -->
+  <div class="caption-section">
+    <h2>Caption do post (cole no Instagram)</h2>
+    <p class="helper">Tudo abaixo já está formatado — clica em "Copiar caption" e cola direto.</p>
+    <div class="caption-box" id="caption-text">Vou te contar uma coisa que ninguém vende em curso de trade.
+
+A maior parte do dinheiro que perdi nesses 9 anos não foi por análise errada.
+
+Foi pelo trade que vinha DEPOIS de uma sequência de stops.
+
+Em 2018 eu tomei 3 stops consecutivos no mini índice numa terça de manhã. R$ 1.200 no buraco.
+
+A mente sabia: "fecha a plataforma. Volta amanhã."
+
+Mas o ego não deixou.
+
+Aumentei o lote pra recuperar mais rápido.
+Tirei o stop porque "agora vai voltar".
+Operei contra tendência porque "a reversão é iminente".
+
+Resultado: mais R$ 3.800 no buraco. Em 1 hora.
+
+Naquele dia perdi R$ 5.000 — sendo que R$ 1.200 foi o método me protegendo, e R$ 3.800 foi eu ME atacando.
+
+Isso se chama TILT. Mesmo conceito do pôquer profissional. E é a coisa mais sub-discutida no nicho de trade brasileiro.
+
+Não tem indicador que conserte. Não tem estratégia nova que resolve. Tem que ter REGRA matemática externa, antes do dia ruim começar.
+
+A solução que adotei e que ensino pros +6 mil alunos da SmartMoneyFlix é simples:
+
+→ Stop loss diário fixo
+→ 3 stops seguidos = fim de dia, sem exceção
+→ Sem "um trade pra recuperar"
+→ Sem revisar gráfico depois do limite
+→ Próximo dia, cabeça fria, método
+
+Comenta DISCIPLINA aí em baixo que eu te mando o framework completo de 4 regras que uso pra blindar dia ruim. Disponível só por 7 dias pra quem comentar.
+
+E aí — você já operou em tilt? Conta nos comentários, vou responder um por um.
+
+👇</div>
+    <div class="hashtags">
+      <span class="hashtag">#daytrade</span>
+      <span class="hashtag">#disciplinaemocional</span>
+      <span class="hashtag">#tradervida</span>
+      <span class="hashtag">#smartmoney</span>
+      <span class="hashtag">#stoploss</span>
+      <span class="hashtag">#manipulacaoinstitucional</span>
+    </div>
+    <button class="copy-btn" onclick="copyCaption()" id="copy-btn">📋 Copiar caption + hashtags</button>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div class="checklist">
+    <h2>✅ Checklist de qualidade — todos os critérios cumpridos</h2>
+    <div class="check-item"><span class="ok">✓</span>Hook emocional universal (slide 1)</div>
+    <div class="check-item"><span class="ok">✓</span>Termo técnico nomeado: TILT (slide 3)</div>
+    <div class="check-item"><span class="ok">✓</span>Mecanismo + consequência emocional (slide 3)</div>
+    <div class="check-item"><span class="ok">✓</span>Solução matemática concreta (slide 4)</div>
+    <div class="check-item"><span class="ok">✓</span>Frase memorável pra share (slide 5)</div>
+    <div class="check-item"><span class="ok">✓</span>CTA com lead magnet específico nomeado (framework de 4 regras)</div>
+    <div class="check-item"><span class="ok">✓</span>Caption longa com storytelling (R$ 1.200 + R$ 3.800 = números reais)</div>
+    <div class="check-item"><span class="ok">✓</span>Prova social (+6 mil alunos da SmartMoneyFlix)</div>
+    <div class="check-item"><span class="ok">✓</span>Polariza ("estude mais" / "tenha disciplina" desafiados)</div>
+    <div class="check-item"><span class="ok">✓</span>Branding visível em todos os slides (foto + @azvdou + ✓)</div>
+  </div>
+
+  <!-- INSTRUCTIONS -->
+  <div class="post-instructions">
+    <h2>📤 Como postar agora</h2>
+    <ol>
+      <li><strong>Tire screenshot de cada slide</strong> (ou exporte como PNG quando o Puppeteer estiver no VPS)</li>
+      <li><strong>Recorte só a área branca do slide</strong> (sem o header de Instagram simulado e sem os botões)</li>
+      <li><strong>Suba os 6 slides como carrossel</strong> no Instagram (na ordem 1-6)</li>
+      <li><strong>Cole a caption</strong> que tá acima (botão "Copiar caption")</li>
+      <li><strong>Configure o DM automation</strong> pra responder a palavra <strong style="color: #c08800;">DISCIPLINA</strong></li>
+      <li><strong>Posta numa terça ou quinta</strong> entre 12h ou 18h (horários de pico do trader BR)</li>
+      <li><strong>Responde os comentários</strong> nos primeiros 60 minutos (boost do algoritmo)</li>
+    </ol>
+  </div>
+
+</div>
+
+<script>
+function copyCaption() {
+  const txt = document.getElementById('caption-text').innerText;
+  const tags = '#daytrade #disciplinaemocional #tradervida #smartmoney #stoploss #manipulacaoinstitucional';
+  const full = txt + '\n\n' + tags;
+  navigator.clipboard.writeText(full).then(() => {
+    const btn = document.getElementById('copy-btn');
+    const original = btn.innerText;
+    btn.innerText = '✓ Copiado!';
+    btn.style.background = '#2CB67D';
+    setTimeout(() => {
+      btn.innerText = original;
+      btn.style.background = '#0a0a0a';
+    }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

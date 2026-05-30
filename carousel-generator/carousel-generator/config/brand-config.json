@@ -1,0 +1,179 @@
+{
+  "_comment": "Configuração de marca única — alimenta os 4 templates de carrossel. Edite este arquivo e a mudança propaga em todos os slides gerados.",
+
+  "identidade": {
+    "handle": "azvdou",
+    "verificado": true,
+    "nome_exibicao": "Lucas Azevedo",
+    "subtitulo_autor": "Trader Profissional",
+    "bio_completa": "Especialista em Smart Money | Ensino Traders sobre Manipulação | 9 anos de daytrade | +6 mil alunos",
+    "foto_perfil_url": "https://REPLACE_COM_URL_DA_SUA_FOTO.jpg",
+    "logo_url": null,
+    "logo_posicao_default": "nenhuma",
+    "site": "azvdou.com.br",
+    "estilo_branding": "minimalista",
+    "_estilos_validos": ["minimalista", "completo", "marca_dagua"],
+    "_minimalista_descricao": "só foto pequena + @ + selo verificado. Sem logo, sem subtítulo no slide. Mais limpo, deixa o conteúdo respirar.",
+    "_completo_descricao": "foto + @ + nome + subtítulo + logo. Mais informativo, mais visual.",
+    "_marca_dagua_descricao": "@ grande translúcido no fundo do slide. Premium, sem competir com o conteúdo."
+  },
+
+  "nicho": {
+    "principal": "trading",
+    "subnichos": ["smart money concept", "manipulação institucional", "ICT", "day trade", "B3", "Forex"],
+    "diferencial": "9 anos de experiência real em day trade + +6 mil alunos formados",
+    "persona_alvo": "Trader iniciante a intermediário no Brasil que já perdeu dinheiro tentando operar sozinho e busca consistência via método de Smart Money",
+    "tom_voz": "técnico mas acessível, direto, sem jargão desnecessário, autoridade que vem da experiência (9 anos de mercado), nada de motivacional vazio"
+  },
+
+  "produtos": {
+    "smartmoneyflix": {
+      "tipo": "curso_principal",
+      "preco_aprox": "R$ 1.997",
+      "promessa": "Domine SMC/ICT em 12 semanas com método validado"
+    },
+    "mentoria_11": {
+      "tipo": "comprehensive_training",
+      "preco_aprox": "R$ 4.997"
+    },
+    "comunidade": {
+      "tipo": "live_trading_tiered",
+      "preco_aprox": "R$ 197/mês"
+    },
+    "mentoria_individual": {
+      "tipo": "high_ticket_1on1",
+      "preco_aprox": "R$ 15.000+"
+    }
+  },
+
+  "paleta_override": {
+    "_comment": "Sobrescreve as paletas default dos templates. Deixe em branco {} pra usar default. Use cores hex.",
+
+    "trader_dark": {
+      "bg":    "#0A0A0A",
+      "fg":    "#FFFFFF",
+      "pos":   "#00E676",
+      "neg":   "#FF3D3D",
+      "note":  "#FFD600",
+      "muted": "#777777",
+      "brand_accent": "#00E676"
+    },
+
+    "twitter_quote": {
+      "bg":           "#FFFFFF",
+      "fg":           "#0F1419",
+      "muted":        "#536471",
+      "accent_red":   "#E0245E",
+      "accent_green": "#00BA7C",
+      "border":       "#EFF3F4"
+    },
+
+    "minimalist": {
+      "bg":                 "#FFFFFF",
+      "fg":                 "#0A0A0A",
+      "muted":              "#888888",
+      "highlight_yellow":   "#FFE94A",
+      "highlight_red":      "#E63946",
+      "highlight_green":    "#2CB67D"
+    },
+
+    "editorial": {
+      "bg_cream":     "#F5EFE3",
+      "bg_chocolate": "#2A1810",
+      "bg_dark":      "#0E0E0E",
+      "fg_dark":      "#1A1A1A",
+      "fg_light":     "#F5EFE3",
+      "accent":       "#E8451F"
+    }
+  },
+
+  "fontes_override": {
+    "_comment": "Substitui fontes default. Use Google Fonts pra rodar sem licenciamento. Deixe null pra manter default.",
+    "trader_dark":   { "primaria": "Inter", "secundaria": "Caveat" },
+    "twitter_quote": { "primaria": "Inter", "secundaria": null },
+    "minimalist":    { "primaria": "Inter", "secundaria": null },
+    "editorial":     { "primaria": "DM Serif Display", "secundaria": "Inter" }
+  },
+
+  "tema_minimalist": {
+    "_comment": "ESCOLHA UM dos 8 presets de themes-presets.json no campo 'ativo'. Pode também criar seu próprio em 'personalizados'. Pode também sobrescrever só ALGUNS campos via 'overrides_globais' sem precisar criar tema novo.",
+
+    "ativo": "amarelo_classico",
+
+    "overrides_globais": {
+      "_doc": "Sobrescreve qualquer campo do tema ativo. Útil se você gosta do amarelo_classico mas quer só o título maior, por exemplo. Deixe null nos campos que não quer mexer.",
+      "hl_color":         null,
+      "hl_text":          null,
+      "fonte_primaria":   null,
+      "tamanhos_titulo":  null,
+      "tamanho_subtitulo": null,
+      "_exemplo_titulo_maior": {
+        "tamanhos_titulo": { "xl": 180, "lg": 150, "md": 120, "sm": 95, "xs": 78 }
+      },
+      "_exemplo_so_trocar_cor": {
+        "hl_color": "#FF6B35"
+      }
+    },
+
+    "_presets_disponiveis": [
+      "amarelo_classico (PADRÃO — estilo Renato)",
+      "neon_lime (techie/crypto)",
+      "trader_money_green (financeiro/lucro)",
+      "rosa_atencao (lifestyle/feminino)",
+      "laranja_editorial (premium/Jennifer style)",
+      "ciano_eletrico (SaaS/B2B)",
+      "vermelho_urgencia (alerta/provocativo)",
+      "noir_premium (fundo preto + serif)"
+    ],
+
+    "personalizados": {
+      "_doc": "Crie seus próprios temas aqui. O nome vira a chave que você usa em 'ativo'. Estrutura idêntica aos presets de themes-presets.json.",
+
+      "_exemplo_meu_tema": {
+        "_descricao": "Meu tema custom — verde do meu logo + fonte mais grossa",
+        "hl_color":    "#00C853",
+        "hl_text":     "#0A0A0A",
+        "bg":          "#FFFFFF",
+        "fg":          "#0A0A0A",
+        "fonte_primaria": "Manrope",
+        "fonte_weights": "400;500;700;800;900"
+      }
+    }
+  },
+
+  "ctas_padrao": {
+    "_comment": "Templates de CTA pré-definidos por objetivo. A IA pode usar como fallback ou inspiração.",
+
+    "capturar_lead": {
+      "palavra_trigger": "MÉTODO",
+      "instrucao_visual": "highlight amarelo flúor sobre a palavra-trigger",
+      "frase_modelo": "Comenta MÉTODO que eu te mando o link gratuito no direct"
+    },
+    "save_tatico": {
+      "frase_modelo": "Já salva e compartilha esse post com outros traders!",
+      "instrucao_visual": "fundo escuro, texto branco grande centralizado, ! em verde"
+    },
+    "siga_perfil": {
+      "frase_modelo": "Pra mais conteúdo desse, siga @{{handle}}",
+      "instrucao_visual": "bg-accent (cor sólida) com texto branco"
+    },
+    "venda_produto": {
+      "estrutura": "Você tem duas escolhas: (1) {opcao_ruim} (2) {opcao_boa}. {Pivot pro produto}. Link na bio."
+    }
+  },
+
+  "competidores_para_monitorar": [
+    "guilhermecardosox",
+    "danielcarraretto",
+    "thiago.nigro",
+    "daniel.traders",
+    "niziatrader",
+    "ofabianoduarte"
+  ],
+
+  "frequencia_de_postagem_alvo": {
+    "carrosseis_por_semana": 3,
+    "dias_preferenciais": ["terça", "quinta", "sábado"],
+    "horarios_preferenciais": ["09:00", "12:00", "18:00"]
+  }
+}
